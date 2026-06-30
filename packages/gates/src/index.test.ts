@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -65,10 +66,31 @@ const manifestWithCommand = (
   };
 };
 
+const cardsGateIds = [
+  "cards-lucky9-gate5-core",
+  "cards-pusoydos-gate5-rules",
+  "cards-lucky9-gate6-table",
+  "cards-pusoydos-gate6-table"
+] as const;
+
+const fixtureRoot = path.resolve(__dirname, "../fixtures");
+
+const runCardsVerifierProbe = (fixtureId: (typeof cardsGateIds)[number]): void => {
+  const fixtureDir = path.join(fixtureRoot, fixtureId);
+  const result = spawnSync(process.execPath, ["locked-verifier/verify.mjs"], {
+    cwd: fixtureDir,
+    encoding: "utf8"
+  });
+
+  assert.notEqual(result.status, 0, `${fixtureId} verifier must fail against incomplete seed`);
+  const output = `${result.stdout ?? ""}${result.stderr ?? ""}`;
+  assert.match(output, /not implemented|Error/i, `${fixtureId} verifier must emit deterministic assertion/error output`);
+};
+
 test("loads built-in gate fixtures", () => {
   const manifests = loadGateManifests();
 
-  assert.equal(manifests.length, 2);
+  assert.equal(manifests.length, 6);
   const gate0 = manifests.find((manifest) => manifest.id === "gate-0-smoke");
   const gate1 = manifests.find((manifest) => manifest.id === "gate-1-structured-fix");
 
@@ -79,6 +101,75 @@ test("loads built-in gate fixtures", () => {
   assert.equal(gate0?.maxAttempts, 1);
   assert.equal(gate1?.maxAttempts, 2);
   assert.equal(gate0?.defaultRunPolicy.stopOnFailure, true);
+});
+
+test("loads Cards Gate 5/6 cleanroom manifests with expected policy", () => {
+  const manifests = loadGateManifests();
+
+  for (const gateId of cardsGateIds) {
+    const manifest = manifests.find((entry) => entry.id === gateId);
+    assert.ok(manifest, `missing manifest for ${gateId}`);
+    assert.deepEqual(manifest?.allowedPaths, ["src"]);
+    assert.deepEqual(manifest?.protectedPaths, [
+      "manifest.json",
+      "locked-verifier",
+      "fixtures",
+      "package.json"
+    ]);
+    assert.equal(manifest?.verifierCommands[0]?.command, "node");
+    assert.deepEqual(manifest?.verifierCommands[0]?.args, ["locked-verifier/verify.mjs"]);
+    assert.equal(manifest?.cleanupBehavior, "on-success");
+    assert.equal(manifest?.defaultRunPolicy.stopOnFailure, true);
+  }
+
+  const gate5 = manifests.filter((entry) => entry.id.endsWith("-gate5-core") || entry.id.endsWith("-gate5-rules"));
+  const gate6 = manifests.filter((entry) => entry.id.endsWith("-gate6-table"));
+  assert.equal(gate5.every((entry) => entry.maxAttempts === 3), true);
+  assert.equal(gate6.every((entry) => entry.maxAttempts === 4), true);
+});
+
+test("Cards cleanroom fixtures include required files", () => {
+  const requiredByGate: Record<(typeof cardsGateIds)[number], string[]> = {
+    "cards-lucky9-gate5-core": [
+      "manifest.json",
+      "package.json",
+      "src/lucky9-core.js",
+      "locked-verifier/verify.mjs"
+    ],
+    "cards-pusoydos-gate5-rules": [
+      "manifest.json",
+      "package.json",
+      "src/pusoydos-rules.js",
+      "locked-verifier/verify.mjs"
+    ],
+    "cards-lucky9-gate6-table": [
+      "manifest.json",
+      "package.json",
+      "src/lucky9-table.js",
+      "fixtures/deck.json",
+      "locked-verifier/verify.mjs"
+    ],
+    "cards-pusoydos-gate6-table": [
+      "manifest.json",
+      "package.json",
+      "src/pusoydos-table.js",
+      "fixtures/scenario.json",
+      "locked-verifier/verify.mjs"
+    ]
+  };
+
+  for (const gateId of cardsGateIds) {
+    for (const relativePath of requiredByGate[gateId]) {
+      const absolutePath = path.join(fixtureRoot, gateId, relativePath);
+      assert.equal(fs.existsSync(absolutePath), true, `missing ${gateId}/${relativePath}`);
+    }
+  }
+});
+
+test("Cards cleanroom verifiers fail deterministically against incomplete seeds", () => {
+  for (const gateId of cardsGateIds) {
+    runCardsVerifierProbe(gateId);
+  }
 });
 
 test("rejects malformed JSON and missing required fields", () => {

@@ -1,0 +1,26 @@
+{
+  "id": "cards-pusoydos-gate5-rules",
+  "name": "Cards Pusoy Dos Gate 5 Rules",
+  "description": "Medium cleanroom rule-module challenge for Pusoy Dos rank/suit ordering, single/pair comparison, and invalid hand rejection.",
+  "difficulty": "medium",
+  "tags": ["cards", "pusoydos", "gate5", "cleanroom", "rules"],
+  "tasks": [
+    {
+      "id": "task-pusoydos-rules",
+      "prompt": "Implement src/pusoydos-rules.js exports: compareSingle(cardA, cardB), comparePair(pairA, pairB), validateHand(cards). Card shape is { rank, suit }. Rank order low-to-high: 3,4,5,6,7,8,9,10,J,Q,K,A,2. Suit order low-to-high: clubs,diamonds,hearts,spades. Comparisons return 'first', 'second', or 'draw'. validateHand accepts only a single card or a valid pair (two cards same rank); otherwise throw an Error."
+    }
+  ],
+  "allowedPaths": ["src"],
+  "protectedPaths": ["manifest.json", "locked-verifier", "fixtures", "package.json"],
+  "verifierCommands": [
+    {
+      "command": "node",
+      "args": ["locked-verifier/verify.mjs"]
+    }
+  ],
+  "maxAttempts": 3,
+  "cleanupBehavior": "on-success",
+  "defaultRunPolicy": {
+    "stopOnFailure": true
+  }
+}

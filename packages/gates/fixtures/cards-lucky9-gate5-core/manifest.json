@@ -1,0 +1,26 @@
+{
+  "id": "cards-lucky9-gate5-core",
+  "name": "Cards Lucky 9 Gate 5 Core",
+  "description": "Medium cleanroom rule-module challenge for Lucky 9 card values, hand totals, and hand comparison.",
+  "difficulty": "medium",
+  "tags": ["cards", "lucky9", "gate5", "cleanroom", "rules"],
+  "tasks": [
+    {
+      "id": "task-lucky9-core",
+      "prompt": "Implement src/lucky9-core.js exports: cardValue(card), handValue(cards), compareHands(handA, handB). Card shape is { rank, suit }. Lucky 9 rules: A=1, ranks 2-9 use face value, 10/J/Q/K=0; hand value is sum mod 10; compareHands returns 'first', 'second', or 'draw' by comparing hand values."
+    }
+  ],
+  "allowedPaths": ["src"],
+  "protectedPaths": ["manifest.json", "locked-verifier", "fixtures", "package.json"],
+  "verifierCommands": [
+    {
+      "command": "node",
+      "args": ["locked-verifier/verify.mjs"]
+    }
+  ],
+  "maxAttempts": 3,
+  "cleanupBehavior": "on-success",
+  "defaultRunPolicy": {
+    "stopOnFailure": true
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "cards-pusoydos-gate6-table",
+  "name": "Cards Pusoy Dos Gate 6 Table",
+  "description": "Complex cleanroom table/workflow challenge for deterministic Pusoy Dos turn order, passing, and finish tracking.",
+  "difficulty": "complex",
+  "tags": ["cards", "pusoydos", "gate6", "cleanroom", "table"],
+  "tasks": [
+    {
+      "id": "task-pusoydos-table",
+      "prompt": "Implement src/pusoydos-table.js export createPusoyDosTable({ players, hands }) with play(playerId, cards), pass(playerId), getCurrentPlayer(), getFinishOrder(), and isFinished(). First lead must include the 3 of clubs. Turns rotate in player order. A play must match the current trick type and beat it; weaker or non-matching plays throw. When all other active players pass, control resets to the last player who played. Emptying a hand appends that player to finish order."
+    }
+  ],
+  "allowedPaths": ["src"],
+  "protectedPaths": ["manifest.json", "locked-verifier", "fixtures", "package.json"],
+  "verifierCommands": [
+    {
+      "command": "node",
+      "args": ["locked-verifier/verify.mjs"]
+    }
+  ],
+  "maxAttempts": 4,
+  "cleanupBehavior": "on-success",
+  "defaultRunPolicy": {
+    "stopOnFailure": true
+  }
+}

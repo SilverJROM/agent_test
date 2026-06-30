@@ -1,0 +1,14 @@
+{
+  "deckOrder": [
+    { "rank": "A", "suit": "spades" },
+    { "rank": "5", "suit": "clubs" },
+    { "rank": "9", "suit": "hearts" },
+    { "rank": "5", "suit": "diamonds" }
+  ],
+  "tieDeckOrder": [
+    { "rank": "7", "suit": "clubs" },
+    { "rank": "3", "suit": "hearts" },
+    { "rank": "4", "suit": "spades" },
+    { "rank": "6", "suit": "diamonds" }
+  ]
+}

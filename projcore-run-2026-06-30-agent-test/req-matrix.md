@@ -5,8 +5,8 @@
 | R1 | Local-first agent test app | B1, B6 | partial | B1 scaffold verified: `corepack pnpm run build`, `corepack pnpm run test`, `bash scripts/doctor.sh` PASS |
 | R2 | Configurable runner system | B4 | pending | |
 | R3 | Configurable model/agent roster | B2, B5 | partial | B2 verified: runner/model/gate metadata persists in SQLite behind protected API, including tags/filtering/upsert and fresh-connection persistence; UI roster filters remain B5 |
-| R4 | Plug-and-play gates | B3a, B3b, B3c | partial | B3a verified manifest schema/loader and cheap fixtures; B3b verified isolated workspace/verifier execution, no-shell process calls, deterministic snapshots, cleanup, and allowed/protected/outside path enforcement; Cards pack remains B3c |
-| R5 | Cards Gate 5/6 cleanroom pack | B3c | pending | |
+| R4 | Plug-and-play gates | B3a, B3b, B3c | verified | B3a verified manifest schema/loader and cheap fixtures; B3b verified isolated workspace/verifier execution, no-shell process calls, deterministic snapshots, cleanup, and allowed/protected/outside path enforcement; B3c verified four additional Cards gate packs load without backend code changes |
+| R5 | Cards Gate 5/6 cleanroom pack | B3c | verified | B3c verified four cleanroom Cards fixtures: Lucky9 core, Pusoy Dos rules, Lucky9 table, and Pusoy Dos table; incomplete seeds fail deterministically; independent and reference known-good temp-copy probes pass 4/4 |
 | R6 | Deterministic low-token initial gates | B3a | verified | B3a verified: cheap Gate 0/1 fixtures exist with deterministic prompts, low max attempts, and stop-on-failure defaults |
 | R7 | Run execution and verification | B3b, B4 | partial | B3b verified package-level attempt primitives: duration/command/exit/log/verifier result, changed files, protected/outside edit failure, and cleanup; B4 will connect runner adapters and persisted attempt tracking |
 | R8 | Persistent results memory | B2, B6 | partial | B2 verified: run and run-attempt history persists with status, duration, cost, token, error, artifact, changed-file, and exit fields; exports remain B6 |

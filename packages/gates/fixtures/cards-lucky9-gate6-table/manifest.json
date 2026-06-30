@@ -1,0 +1,26 @@
+{
+  "id": "cards-lucky9-gate6-table",
+  "name": "Cards Lucky 9 Gate 6 Table",
+  "description": "Complex cleanroom table/workflow challenge for deterministic Lucky 9 player-vs-banker rounds.",
+  "difficulty": "complex",
+  "tags": ["cards", "lucky9", "gate6", "cleanroom", "table"],
+  "tasks": [
+    {
+      "id": "task-lucky9-table",
+      "prompt": "Implement src/lucky9-table.js export createLucky9Table() returning a table with addPlayer(id), deal(deckOrder), evaluate(), isFinished(), and getRoundSummary(). deal consumes deckOrder in order (two cards to player, two to banker). evaluate returns { winner: 'player'|'banker'|'tie', playerValue, bankerValue }. After a round is finished, further deal calls must throw. getRoundSummary returns an immutable snapshot object."
+    }
+  ],
+  "allowedPaths": ["src"],
+  "protectedPaths": ["manifest.json", "locked-verifier", "fixtures", "package.json"],
+  "verifierCommands": [
+    {
+      "command": "node",
+      "args": ["locked-verifier/verify.mjs"]
+    }
+  ],
+  "maxAttempts": 4,
+  "cleanupBehavior": "on-success",
+  "defaultRunPolicy": {
+    "stopOnFailure": true
+  }
+}
