@@ -25,7 +25,9 @@ Accepted batches:
 - B5a: Angular authenticated dashboard shell verified. `apps/web` is now a standalone Angular 19 app with same-origin `/api` dev proxy, login/logout/status, persisted API base, summary counts, read-only models/runners/gates/recent runs lists, desktop/mobile screenshots, and live web-origin auth smoke.
 - B5b: run launcher and result detail views verified. Authenticated users can choose active model/gate, set optional max attempts/timeout/keep-workspace settings, execute through `POST /api/runs/execute`, select returned or persisted runs, and view run detail plus attempt rows loaded from `/api/runs/:runId/attempts`. Opus validation confirmed web 9/9, full build/test/doctor green, no frontend shell/runtime coupling, and corrected mobile run id rendering.
 - B5c: roster/history filters and latest summaries verified. UI now supports model filters for provider, runner, cost tier, RAM bucket, capability, and latest status; run filters for model/gate/status; clear filters; data-derived filter options; latest result columns; filtered empty states; and responsive desktop/mobile screenshot proof. Opus validation confirmed web 13/13, full build/test/doctor green, and scope clean.
+- B6: reports, doctor, docs, and local smoke verified. `packages/report` exports deterministic markdown/CSV/JSON helpers; `scripts/doctor.sh` validates local config and runtime paths; `scripts/smoke-local.mjs` builds and runs an in-process authenticated generic CLI smoke; README/docs cover quickstart, LAN binding, config, validation, reports, local auth, and local-v1 boundaries. Opus validation confirmed report 4/4, full build/test/doctor/smoke green.
+- B6-c1: coordinator Q0 reopened B6 because R9 required a reports UI. Correction added authenticated `/api/reports?format=markdown|csv|json`, an Angular Reports panel with format dropdown/Generate/metadata/preview states, focused API/web tests, README mention, and desktop/mobile screenshots. Opus validation confirmed API 6/6, web 14/14, full build/test/doctor/smoke green, screenshots clean, and scope clean.
 
-Next batch:
+Final state:
 
-- B6: add reports, doctor scripts, documentation, and end-to-end smoke validation.
+- Queue complete. All R1-R12 requirements verified.

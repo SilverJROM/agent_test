@@ -156,3 +156,29 @@ batch-5c dispatched_at: 2026-06-30T03:41:38Z estimate_min: 25 bucket: SHORT — 
 [overmind] 2026-06-30T03:41:41+00:00 sync OK current='Add roster/history filters and latest pass/fail summaries' tasks=11
 [projcore PASS] batch-5c 2026-06-30T03:46:16Z — Opus validated roster/history filters and latest summaries: web 13/13, full build/test/doctor PASS, screenshots acceptable, R3/R8/R9 evidence updated.
 [overmind] 2026-06-30T03:47:23+00:00 sync OK current='Add reports, doctor scripts, documentation, and end-to-end smoke validation' tasks=11
+[projcore PASS] batch-6 2026-06-30T04:08:32Z — Opus validated reports package, doctor, docs, local smoke: report 4/4, full build/test/doctor/smoke PASS.
+[projcore Q0-GAP] batch-6 2026-06-30T04:08:32Z — Coordinator reopened B6 because R9 required a Reports UI, not only report helpers/docs.
+[projcore PASS] batch-6-c1 2026-06-30T04:21:58Z — Opus validated authenticated reports API and dashboard Reports panel: api 6/6, web 14/14, full build/test/doctor/smoke PASS, desktop/mobile screenshots clean.
+[projcore COMPLETE] 2026-06-30T04:21:58Z — Queue complete and R1-R12 verified.
+[overmind] 2026-06-30T03:49:44+00:00 sync OK current='Add reports, doctor scripts, documentation, and end-to-end smoke validation' tasks=11
+batch-6 dispatched_at: 2026-06-30T04:04:37Z estimate_min: 25 bucket: SHORT — Validate reports, doctor, docs, and local smoke closeout
+[overmind] 2026-06-30T03:50:38+00:00 sync OK current='Add reports, doctor scripts, documentation, and end-to-end smoke validation' tasks=11
+[overmind] 2026-06-30T03:50:38+00:00 sync OK current='Add reports, doctor scripts, documentation, and end-to-end smoke validation' tasks=11
+[overmind] 2026-06-30T03:50:39+00:00 sync OK current='Add reports, doctor scripts, documentation, and end-to-end smoke validation' tasks=11
+[overmind] 2026-06-30T03:52:10+00:00 sync OK current='Add reports, doctor scripts, documentation, and end-to-end smoke validation' tasks=11
+[overmind] 2026-06-30T04:02:50+00:00 sync OK current='Add reports, doctor scripts, documentation, and end-to-end smoke validation' tasks=11
+[overmind] 2026-06-30T04:04:40+00:00 sync OK current='Add reports, doctor scripts, documentation, and end-to-end smoke validation' tasks=11
+[overmind] 2026-06-30T04:04:40+00:00 sync OK current='Add reports, doctor scripts, documentation, and end-to-end smoke validation' tasks=11
+[overmind] 2026-06-30T04:04:40+00:00 sync OK current='Add reports, doctor scripts, documentation, and end-to-end smoke validation' tasks=11
+[overmind] 2026-06-30T04:07:47+00:00 sync OK current='Add reports, doctor scripts, documentation, and end-to-end smoke validation' tasks=11
+[overmind] 2026-06-30T04:08:32+00:00 sync OK current='Add reports, doctor scripts, documentation, and end-to-end smoke validation' tasks=11
+batch-6-c1 dispatched_at: 2026-06-30T04:19:13Z estimate_min: 20 bucket: SHORT — Validate Reports UI/export correction
+[overmind] 2026-06-30T04:09:28+00:00 sync OK current='Add reports, doctor scripts, documentation, and end-to-end smoke validation' tasks=11
+[overmind] 2026-06-30T04:09:28+00:00 sync OK current='Add reports, doctor scripts, documentation, and end-to-end smoke validation' tasks=11
+[overmind] 2026-06-30T04:09:28+00:00 sync OK current='Add reports, doctor scripts, documentation, and end-to-end smoke validation' tasks=11
+[overmind] 2026-06-30T04:10:48+00:00 sync OK current='Add reports, doctor scripts, documentation, and end-to-end smoke validation' tasks=11
+[overmind] 2026-06-30T04:17:12+00:00 sync OK current='Add reports, doctor scripts, documentation, and end-to-end smoke validation' tasks=11
+[overmind] 2026-06-30T04:19:16+00:00 sync OK current='Add reports, doctor scripts, documentation, and end-to-end smoke validation' tasks=11
+[overmind] 2026-06-30T04:19:17+00:00 sync OK current='Add reports, doctor scripts, documentation, and end-to-end smoke validation' tasks=11
+[overmind] 2026-06-30T04:19:17+00:00 sync OK current='Add reports, doctor scripts, documentation, and end-to-end smoke validation' tasks=11
+[overmind] 2026-06-30T04:21:58+00:00 sync OK current='Add reports, doctor scripts, documentation, and end-to-end smoke validation' tasks=11

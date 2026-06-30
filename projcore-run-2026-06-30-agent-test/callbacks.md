@@ -142,3 +142,27 @@
 [projcore callback] validator batch-5c STATUS: WORKING — Starting independent validation of B5c roster/history filters and latest summaries
 [projcore callback] validator batch-5c STATUS: REPRO-CLEARED-ON-LOCAL — B5c verified at a5d21a1: web 13/13, test+build+doctor PASS; roster/history filters, clear, data-derived options, latest summary, stable detail, empty states OK; mobile fits, overflow in wrappers
 [projcore ACK] validator batch-5c RECEIVED REPRO-CLEARED-ON-LOCAL 2026-06-30T03:45:22Z
+[projcore DISPATCH] implementer batch-6 DISPATCH-batch-6-implementer-675299-1782791435
+[projcore callback] implementer batch-6 STATUS: WORKING — reading batch brief and project contracts
+[projcore callback] implementer batch-6 STATUS: PROPOSED — report exports doctor hardening docs and local smoke
+[projcore APPROVED-PLAN] implementer batch-6 2026-06-30T03:52:10Z — Plan approved. Implement report exports/tests, strengthened doctor, deterministic in-process smoke, README/docs, and B6 artifacts only. No real provider/Kloo calls, no new gates, no UI redesign, no CF deploy.
+[projcore callback] implementer batch-6 STATUS: WORKING — implementing approved B6 closeout
+[projcore callback] implementer batch-6 STATUS: DONE — reports doctor docs and deterministic smoke implemented and verified
+[projcore ACK] implementer batch-6 RECEIVED DONE 2026-06-30T04:02:50Z
+[projcore DISPATCH] validator batch-6 DISPATCH-batch-6-validator-693761-1782792277
+[projcore callback] validator batch-6 STATUS: WORKING — Starting independent validation of B6: reports, doctor, smoke, docs, full requirement closure
+[projcore callback] validator batch-6 STATUS: REPRO-CLEARED-ON-LOCAL — B6 at 5d083e5: report 4/4, build, full test, doctor, smoke:local all PASS; deterministic md/csv/json exports, diagnostics, in-proc smoke, docs+CF boundary OK; no UI/gates/CF changes, no markers
+[projcore ACK] validator batch-6 RECEIVED REPRO-CLEARED-ON-LOCAL 2026-06-30T04:07:47Z
+[projcore ACK] validator batch-6 RECEIVED REPRO-CLEARED-ON-LOCAL 2026-06-30T04:08:32Z
+[projcore GATE-REOPEN] implementer batch-6 coordinator-q0-gap — R9 requires reports UI; add narrow API/UI report export surface using existing report package.
+[projcore DISPATCH] implementer batch-6-c1 DISPATCH-batch-6-c1-implementer-699647-1782792564
+[projcore callback] implementer batch-6-c1 STATUS: WORKING — reading correction brief and contracts
+[projcore callback] implementer batch-6-c1 STATUS: PROPOSED — authenticated reports API and dashboard panel
+[projcore APPROVED-PLAN] implementer batch-6-c1 2026-06-30T04:10:48Z — Plan approved. Add reports API/UI only: use @agent-test/report in API, Angular Reports panel, focused tests/docs/artifacts. No duplicated export logic, runner/gate/provider changes, or CF deploy.
+[projcore callback] implementer batch-6-c1 STATUS: WORKING — implementing approved reports API and UI
+[projcore callback] implementer batch-6-c1 STATUS: DONE — reports API/UI implemented and verified; commits 0f17f7b, 6867a1e; tests build/test/doctor/smoke PASS
+[projcore ACK] implementer batch-6-c1 RECEIVED DONE 2026-06-30T04:17:12Z
+[projcore DISPATCH] validator batch-6-c1 DISPATCH-batch-6-c1-validator-717807-1782793153
+[projcore callback] validator batch-6-c1 STATUS: WORKING — Starting independent validation of B6-c1: reports API endpoint + Angular Reports panel
+[projcore callback] validator batch-6-c1 STATUS: REPRO-CLEARED-ON-LOCAL — B6-c1 at 6867a1e: api 6/6, web 14/14, build/test/doctor/smoke PASS; authed /api/reports (400 bad-format, delegates to report pkg), Reports panel dropdown+states+preview, screenshots clean; scope clean
+[projcore ACK] validator batch-6-c1 RECEIVED REPRO-CLEARED-ON-LOCAL 2026-06-30T04:21:58Z
