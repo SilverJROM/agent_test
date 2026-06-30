@@ -146,3 +146,4 @@ batch-5b-c1 dispatched_at: 2026-06-30T03:06:51Z estimate_min: 15 bucket: SHORT â
 [overmind] 2026-06-30T03:17:50+00:00 sync OK current='Add run launcher and result detail views backed by execution API' tasks=11
 [overmind] 2026-06-30T03:17:50+00:00 sync OK current='Add run launcher and result detail views backed by execution API' tasks=11
 [projcore PASS] batch-5b 2026-06-30T03:22:52Z â€” Opus validated run launcher/detail: web 9/9, full build/test/doctor PASS, screenshots corrected, R7/R8/R9/R12 evidence updated.
+[overmind] 2026-06-30T03:23:34+00:00 sync OK current='Add roster/history filters and latest pass/fail summaries' tasks=11
