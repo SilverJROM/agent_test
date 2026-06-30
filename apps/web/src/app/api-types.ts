@@ -42,12 +42,58 @@ export interface Run {
   runnerId: string;
   gateId: string;
   status: string;
+  settings: Record<string, unknown>;
   startedAt?: string;
   completedAt?: string;
   durationMs?: number;
+  tokensInput?: number;
+  tokensOutput?: number;
   costUsd?: number;
   error?: string;
+  artifactPath?: string;
   createdAt: string;
+  updatedAt: string;
+}
+
+export interface RunAttempt {
+  id: string;
+  runId: string;
+  attemptNumber: number;
+  status: string;
+  command?: string;
+  exitCode?: number;
+  verifierResult?: string;
+  durationMs?: number;
+  tokensInput?: number;
+  tokensOutput?: number;
+  costUsd?: number;
+  changedFiles: string[];
+  protectedEdits: string[];
+  outsideAllowedEdits: string[];
+  logExcerpt?: string;
+  error?: string;
+  artifactPath?: string;
+  startedAt?: string;
+  completedAt?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface RunExecutionSettings {
+  maxAttempts?: number;
+  runnerTimeoutMs?: number;
+  keepWorkspace?: boolean;
+}
+
+export interface ExecuteRunRequest {
+  modelId: string;
+  gateId: string;
+  settings?: RunExecutionSettings;
+}
+
+export interface ExecuteRunResponse {
+  run: Run;
+  attempts: RunAttempt[];
 }
 
 export interface DashboardData {

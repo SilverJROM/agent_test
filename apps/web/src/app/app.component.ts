@@ -2,15 +2,26 @@ import { CommonModule } from "@angular/common";
 import { Component, OnInit } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { ApiClientService } from "./api-client.service";
-import type { DashboardData } from "./api-types";
+import type { DashboardData, Run, RunAttempt } from "./api-types";
 import { loadApiBase, saveApiBase } from "./api-base";
 import {
+  activeGates,
+  activeModels,
+  buildExecuteRunRequest,
+  conciseText,
   countDashboardData,
+  countFiles,
   emptyDashboardData,
   formatDuration,
+  launcherDisabledReason,
+  launcherValidationMessage,
   recentRuns,
-  statusClass
+  selectedRun,
+  statusClass,
+  syncLauncherSelection,
+  verifierSummary
 } from "./dashboard-view-model";
+import type { RunLauncherState } from "./dashboard-view-model";
 
 @Component({
   selector: "app-root",
@@ -26,14 +37,42 @@ export class AppComponent implements OnInit {
   public dashboardLoading = false;
   public authError = "";
   public dashboardError = "";
+  public executionError = "";
+  public detailError = "";
   public data: DashboardData = emptyDashboardData();
+  public launcher: RunLauncherState = {
+    modelId: "",
+    gateId: "",
+    maxAttempts: null,
+    runnerTimeoutMs: null,
+    keepWorkspace: false
+  };
+  public executing = false;
+  public attemptsLoading = false;
+  public selectedRunId = "";
+  public selectedAttempts: RunAttempt[] = [];
 
+  public readonly activeModels = activeModels;
+  public readonly activeGates = activeGates;
   public readonly countDashboardData = countDashboardData;
+  public readonly countFiles = countFiles;
+  public readonly conciseText = conciseText;
   public readonly recentRuns = recentRuns;
   public readonly statusClass = statusClass;
   public readonly formatDuration = formatDuration;
+  public readonly launcherValidationMessage = launcherValidationMessage;
+  public readonly launcherDisabledReason = launcherDisabledReason;
+  public readonly verifierSummary = verifierSummary;
 
   public constructor(private readonly apiClient: ApiClientService) {}
+
+  public get selectedRun(): Run | undefined {
+    return selectedRun(this.data, this.selectedRunId);
+  }
+
+  public get launchDisabledReason(): string {
+    return launcherDisabledReason(this.data, this.launcher, this.dashboardLoading, this.executing);
+  }
 
   public async ngOnInit(): Promise<void> {
     this.apiBase = loadApiBase(globalThis.localStorage);
@@ -74,6 +113,10 @@ export class AppComponent implements OnInit {
       const response = await this.apiClient.logout();
       this.authenticated = response.authenticated;
       this.data = emptyDashboardData();
+      this.selectedRunId = "";
+      this.selectedAttempts = [];
+      this.executionError = "";
+      this.detailError = "";
     } catch (error) {
       this.authError = messageFromError(error);
     } finally {
@@ -83,6 +126,43 @@ export class AppComponent implements OnInit {
 
   public async refresh(): Promise<void> {
     await this.loadDashboard();
+  }
+
+  public async executeRun(): Promise<void> {
+    this.executionError = "";
+    this.detailError = "";
+    const validationMessage = launcherDisabledReason(this.data, this.launcher, this.dashboardLoading, this.executing);
+    if (validationMessage) {
+      this.executionError = validationMessage;
+      return;
+    }
+
+    this.executing = true;
+    try {
+      const result = await this.apiClient.executeRun(buildExecuteRunRequest(this.launcher));
+      await this.loadDashboard();
+      this.upsertRun(result.run);
+      this.selectedRunId = result.run.id;
+      this.selectedAttempts = [...result.attempts];
+    } catch (error) {
+      this.executionError = messageFromError(error);
+    } finally {
+      this.executing = false;
+    }
+  }
+
+  public async selectRun(run: Run): Promise<void> {
+    this.selectedRunId = run.id;
+    this.selectedAttempts = [];
+    this.detailError = "";
+    this.attemptsLoading = true;
+    try {
+      this.selectedAttempts = await this.apiClient.runAttempts(run.id);
+    } catch (error) {
+      this.detailError = messageFromError(error);
+    } finally {
+      this.attemptsLoading = false;
+    }
   }
 
   private async checkStatus(): Promise<void> {
@@ -106,11 +186,27 @@ export class AppComponent implements OnInit {
     this.dashboardError = "";
     try {
       this.data = await this.apiClient.dashboard();
+      this.syncLauncherDefaults();
+      if (this.selectedRunId && !this.selectedRun) {
+        this.selectedRunId = "";
+        this.selectedAttempts = [];
+      }
     } catch (error) {
       this.dashboardError = messageFromError(error);
     } finally {
       this.dashboardLoading = false;
     }
+  }
+
+  private syncLauncherDefaults(): void {
+    this.launcher = syncLauncherSelection(this.data, this.launcher);
+  }
+
+  private upsertRun(run: Run): void {
+    this.data = {
+      ...this.data,
+      runs: [run, ...this.data.runs.filter((existingRun) => existingRun.id !== run.id)]
+    };
   }
 }
 

@@ -128,3 +128,21 @@ batch-5a dispatched_at: 2026-06-30T02:35:10Z estimate_min: 25 bucket: MEDIUM —
 [overmind] 2026-06-30T02:35:14+00:00 sync FAIL (best-effort, continuing): r":"Workflow not found","code":"workflow-not-found","message":"Workflow not found.","hint":"Use the workflow_id returned by /register, the canonical run_dir, or re-register before updating tasks."}404
 [overmind] 2026-06-30T02:36:30+00:00 register REJECTED no-project-for-run-dir app_path_guess=/home/agjrom/websites/agent_test run=/home/agjrom/websites/agent_test/projcore-run-2026-06-30-agent-test
 [overmind] 2026-06-30T02:45:40+00:00 register OK run_dir=/home/agjrom/websites/agent_test/projcore-run-2026-06-30-agent-test wf=108
+[overmind] 2026-06-30T02:46:52+00:00 sync OK current='Add run launcher and result detail views backed by execution API' tasks=11
+[overmind] 2026-06-30T02:47:42+00:00 child sync FAIL (child-add 01_impl_codex55_agent_test:implementer; best-effort): hild_sessions length (1)","code":"child-role-count-mismatch","message":"child_roles length (2) must match child_sessions length (1).","hint":"Send one role per child session, or omit child_roles."}400
+[overmind] 2026-06-30T02:47:42+00:00 child sync OK (child-add 01_validator_opus_agent_test:validator) children=["01_impl_codex55_agent_test", "01_validator_opus_agent_test"]
+batch-5b dispatched_at: 2026-06-30T03:17:47Z estimate_min: 25 bucket: SHORT — Validate run launcher and result detail views
+[overmind] 2026-06-30T02:48:25+00:00 sync OK current='Add run launcher and result detail views backed by execution API' tasks=11
+[overmind] 2026-06-30T02:48:26+00:00 sync OK current='Add run launcher and result detail views backed by execution API' tasks=11
+[overmind] 2026-06-30T02:48:26+00:00 sync OK current='Add run launcher and result detail views backed by execution API' tasks=11
+[overmind] 2026-06-30T02:50:21+00:00 sync OK current='Add run launcher and result detail views backed by execution API' tasks=11
+[overmind] 2026-06-30T02:50:21+00:00 sync OK current='Add run launcher and result detail views backed by execution API' tasks=11
+[overmind] 2026-06-30T02:50:21+00:00 sync OK current='Add run launcher and result detail views backed by execution API' tasks=11
+batch-5b-c1 dispatched_at: 2026-06-30T03:06:51Z estimate_min: 15 bucket: SHORT — Fix mobile run detail header overflow in B5b
+[overmind] 2026-06-30T03:06:54+00:00 sync OK current='Add run launcher and result detail views backed by execution API' tasks=11
+[overmind] 2026-06-30T03:06:54+00:00 sync OK current='Add run launcher and result detail views backed by execution API' tasks=11
+[overmind] 2026-06-30T03:06:54+00:00 sync OK current='Add run launcher and result detail views backed by execution API' tasks=11
+[overmind] 2026-06-30T03:17:50+00:00 sync OK current='Add run launcher and result detail views backed by execution API' tasks=11
+[overmind] 2026-06-30T03:17:50+00:00 sync OK current='Add run launcher and result detail views backed by execution API' tasks=11
+[overmind] 2026-06-30T03:17:50+00:00 sync OK current='Add run launcher and result detail views backed by execution API' tasks=11
+[projcore PASS] batch-5b 2026-06-30T03:22:52Z — Opus validated run launcher/detail: web 9/9, full build/test/doctor PASS, screenshots corrected, R7/R8/R9/R12 evidence updated.

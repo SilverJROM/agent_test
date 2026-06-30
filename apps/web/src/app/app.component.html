@@ -71,6 +71,79 @@
     <p *ngIf="dashboardLoading" class="muted-state">Loading dashboard data...</p>
     <p *ngIf="dashboardError" class="alert">{{ dashboardError }}</p>
 
+    <section class="data-section launcher-section" aria-label="Run launcher">
+      <div class="section-heading">
+        <h2>Run launcher</h2>
+        <span>{{ activeModels(data).length }} active models · {{ activeGates(data).length }} active gates</span>
+      </div>
+      <form class="launcher-grid" (ngSubmit)="executeRun()">
+        <label>
+          <span>Model</span>
+          <select
+            name="launcherModel"
+            [(ngModel)]="launcher.modelId"
+            [disabled]="dashboardLoading || executing || activeModels(data).length === 0"
+          >
+            <option *ngFor="let model of activeModels(data)" [value]="model.id">
+              {{ model.displayName }} ({{ model.id }})
+            </option>
+          </select>
+        </label>
+        <label>
+          <span>Gate</span>
+          <select
+            name="launcherGate"
+            [(ngModel)]="launcher.gateId"
+            [disabled]="dashboardLoading || executing || activeGates(data).length === 0"
+          >
+            <option *ngFor="let gate of activeGates(data)" [value]="gate.id">
+              {{ gate.displayName }} ({{ gate.id }})
+            </option>
+          </select>
+        </label>
+        <label>
+          <span>Max attempts</span>
+          <input
+            name="maxAttempts"
+            type="number"
+            min="1"
+            step="1"
+            [(ngModel)]="launcher.maxAttempts"
+            [disabled]="dashboardLoading || executing"
+            placeholder="Gate default"
+          >
+        </label>
+        <label>
+          <span>Runner timeout ms</span>
+          <input
+            name="runnerTimeoutMs"
+            type="number"
+            min="1"
+            step="1"
+            [(ngModel)]="launcher.runnerTimeoutMs"
+            [disabled]="dashboardLoading || executing"
+            placeholder="Runner default"
+          >
+        </label>
+        <label class="checkbox-label">
+          <input
+            name="keepWorkspace"
+            type="checkbox"
+            [(ngModel)]="launcher.keepWorkspace"
+            [disabled]="dashboardLoading || executing"
+          >
+          <span>Keep workspace</span>
+        </label>
+        <button type="submit" [disabled]="!!launchDisabledReason">
+          {{ executing ? "Running..." : "Run" }}
+        </button>
+      </form>
+      <p *ngIf="!executionError && launcherValidationMessage(data, launcher) && !dashboardLoading" class="inline-error">
+        {{ launcherValidationMessage(data, launcher) }}
+      </p>
+      <p *ngIf="executionError" class="alert">{{ executionError }}</p>
+    </section>
+
     <section class="data-section">
       <div class="section-heading">
         <h2>Models</h2>
@@ -191,13 +264,90 @@
             </tr>
           </thead>
           <tbody>
-            <tr *ngFor="let run of recentRuns(data.runs)">
+            <tr
+              *ngFor="let run of recentRuns(data.runs)"
+              class="selectable-row"
+              [class.selected-row]="run.id === selectedRunId"
+              tabindex="0"
+              (click)="selectRun(run)"
+              (keydown.enter)="selectRun(run)"
+              (keydown.space)="selectRun(run); $event.preventDefault()"
+            >
               <td>{{ run.id }}</td>
               <td>{{ run.modelId }}</td>
               <td>{{ run.gateId }}</td>
               <td><span class="status-pill" [class]="statusClass(run.status)">{{ run.status }}</span></td>
               <td>{{ formatDuration(run.durationMs) }}</td>
               <td>{{ run.createdAt | date: "short" }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section *ngIf="selectedRun as currentRun" class="data-section detail-section" aria-label="Run detail">
+      <div class="section-heading detail-heading">
+        <h2>Run detail</h2>
+        <span class="detail-run-id">{{ currentRun.id }}</span>
+      </div>
+      <div class="detail-grid">
+        <div>
+          <span>Model</span>
+          <strong>{{ currentRun.modelId }}</strong>
+        </div>
+        <div>
+          <span>Gate</span>
+          <strong>{{ currentRun.gateId }}</strong>
+        </div>
+        <div>
+          <span>Status</span>
+          <strong><span class="status-pill" [class]="statusClass(currentRun.status)">{{ currentRun.status }}</span></strong>
+        </div>
+        <div>
+          <span>Duration</span>
+          <strong>{{ formatDuration(currentRun.durationMs) }}</strong>
+        </div>
+        <div *ngIf="currentRun.artifactPath">
+          <span>Artifact path</span>
+          <strong>{{ currentRun.artifactPath }}</strong>
+        </div>
+        <div *ngIf="currentRun.error">
+          <span>Error</span>
+          <strong>{{ conciseText(currentRun.error) }}</strong>
+        </div>
+      </div>
+
+      <p *ngIf="attemptsLoading" class="muted-state">Loading attempts...</p>
+      <p *ngIf="detailError" class="alert">{{ detailError }}</p>
+      <p *ngIf="!attemptsLoading && selectedAttempts.length === 0" class="muted-state">No attempts recorded for this run.</p>
+      <div *ngIf="selectedAttempts.length > 0" class="table-wrap">
+        <table class="attempt-table">
+          <thead>
+            <tr>
+              <th>Attempt</th>
+              <th>Status</th>
+              <th>Duration</th>
+              <th>Exit</th>
+              <th>Verifier</th>
+              <th>Files</th>
+              <th>Log / error</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let attempt of selectedAttempts">
+              <td>{{ attempt.attemptNumber }}</td>
+              <td><span class="status-pill" [class]="statusClass(attempt.status)">{{ attempt.status }}</span></td>
+              <td>{{ formatDuration(attempt.durationMs) }}</td>
+              <td>{{ attempt.exitCode === undefined ? "-" : attempt.exitCode }}</td>
+              <td>{{ verifierSummary(attempt) }}</td>
+              <td>
+                <strong>{{ countFiles(attempt.changedFiles) }} changed</strong>
+                <small>{{ countFiles(attempt.protectedEdits) }} protected · {{ countFiles(attempt.outsideAllowedEdits) }} outside</small>
+              </td>
+              <td>
+                <strong>{{ conciseText(attempt.error) }}</strong>
+                <small>{{ conciseText(attempt.logExcerpt) }}</small>
+              </td>
             </tr>
           </tbody>
         </table>

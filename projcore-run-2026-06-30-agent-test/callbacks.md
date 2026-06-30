@@ -111,3 +111,23 @@
 [overmind REGISTER-REJECTED] no-project-for-run-dir — JROM must create the project for /home/agjrom/websites/agent_test via the dashboard before this run can register. Suggested slug: agent_test. Run: /home/agjrom/websites/agent_test/projcore-run-2026-06-30-agent-test.
 [projcore callback] validator batch-5a STATUS: REPRO-CLEARED-ON-LOCAL — B5a PASS: web 6/6 + full build/test/doctor green; real Angular app, env-driven dev/proxy; live web-origin smoke confirms auth lifecycle + API-only; no shell/model; screenshots clean
 [projcore ACK] validator batch-5a RECEIVED REPRO-CLEARED-ON-LOCAL 2026-06-30T02:39:41Z
+[projcore DISPATCH] implementer batch-5b DISPATCH-batch-5b-implementer-569873-1782787702
+[projcore callback] implementer batch-5b STATUS: WORKING — Reading B5b brief after B5a redirect cleanup
+[projcore DISPATCH] implementer batch-5b DISPATCH-batch-5b-implementer-572900-1782787817
+[projcore callback] implementer batch-5b STATUS: PROPOSED — Add API-backed run launcher, selectable run detail, attempt loading, and focused frontend tests
+[projcore APPROVED-PLAN] implementer batch-5b 2026-06-30T02:52:02Z — Plan approved. Keep B5b to frontend API client/types, launcher state, selected-run attempt detail, focused tests, and B5b artifacts. Do not change backend contracts, runners, gates, B5a artifacts, filters, reports, or Kloo/model runtime behavior.
+[projcore callback] implementer batch-5b STATUS: WORKING — Implementing approved frontend launcher/detail slice and B5b evidence artifacts
+[projcore callback] implementer batch-5b STATUS: DONE — Frontend run launcher/detail slice implemented with green required commands and screenshots
+[projcore ACK] implementer batch-5b RECEIVED DONE 2026-06-30T03:05:08Z
+[projcore GATE-REOPEN] implementer batch-5b coordinator-precheck-fail — mobile screenshot clips selected run id in Run detail header; dispatching scoped correction batch-5b-c1.
+[projcore DISPATCH] implementer batch-5b-c1 DISPATCH-batch-5b-c1-implementer-603313-1782788811
+[projcore callback] implementer batch-5b-c1 STATUS: WORKING — Reading correction brief and gathering frontend context
+[projcore callback] implementer batch-5b-c1 STATUS: PROPOSED — Stack/wrap run-detail header id on mobile and refresh screenshots plus required checks
+[projcore APPROVED-PLAN] implementer batch-5b-c1 2026-06-30T03:08:09Z — Plan approved. Fix only the mobile run-detail heading/id overflow, refresh screenshots, rerun required checks, update B5b evidence, and emit DONE.
+[projcore callback] implementer batch-5b-c1 STATUS: WORKING — Applying approved mobile run-detail header overflow fix
+[projcore callback] implementer batch-5b-c1 STATUS: DONE — Mobile run-detail header overflow fixed with refreshed screenshots and green required checks
+[projcore ACK] implementer batch-5b-c1 RECEIVED DONE 2026-06-30T03:14:35Z
+[projcore DISPATCH] validator batch-5b DISPATCH-batch-5b-validator-632619-1782789467
+[projcore callback] validator batch-5b STATUS: WORKING — Reading brief + B5b sources; starting independent validation of run launcher and result detail views
+[projcore callback] validator batch-5b STATUS: REPRO-CLEARED-ON-LOCAL — B5b PASS: launcher uses active dropdowns+executeRun (no shell), settings map correctly, recent-run loads /attempts, mobile run-id not clipped. web 9/9, build/test/doctor PASS, scope clean.
+[projcore ACK] validator batch-5b RECEIVED REPRO-CLEARED-ON-LOCAL 2026-06-30T03:21:07Z

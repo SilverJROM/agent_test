@@ -15,7 +15,8 @@ body {
 }
 
 button,
-input {
+input,
+select {
   font: inherit;
 }
 
@@ -99,7 +100,8 @@ label span {
   font-weight: 700;
 }
 
-input {
+input,
+select {
   width: 100%;
   min-height: 40px;
   border: 1px solid #bdc9d5;
@@ -107,6 +109,12 @@ input {
   padding: 8px 10px;
   background: #ffffff;
   color: #1f2933;
+}
+
+input[type="checkbox"] {
+  width: 18px;
+  min-height: 18px;
+  accent-color: #22577a;
 }
 
 .login-panel {
@@ -158,6 +166,39 @@ input {
 
 .data-section {
   padding-top: 8px;
+}
+
+.launcher-section {
+  padding-bottom: 10px;
+  border-bottom: 1px solid #d8e0e8;
+}
+
+.launcher-grid {
+  display: grid;
+  grid-template-columns: minmax(180px, 1.2fr) minmax(180px, 1.2fr) minmax(130px, 0.7fr) minmax(150px, 0.8fr) minmax(140px, 0.6fr) auto;
+  gap: 10px;
+  align-items: end;
+}
+
+.launcher-grid label {
+  min-width: 0;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  gap: 8px;
+}
+
+.checkbox-label span {
+  color: #405464;
+}
+
+.inline-error {
+  margin: 10px 0 0;
+  color: #9f2d2a;
+  font-weight: 700;
 }
 
 .two-column {
@@ -234,6 +275,66 @@ tr:last-child td {
   border-bottom: 0;
 }
 
+.selectable-row {
+  cursor: pointer;
+}
+
+.selectable-row:hover,
+.selectable-row:focus,
+.selected-row {
+  background: #f0f7fb;
+  outline: 0;
+}
+
+.detail-section {
+  padding-top: 14px;
+  border-top: 1px solid #d8e0e8;
+}
+
+.detail-heading {
+  align-items: flex-start;
+}
+
+.detail-run-id {
+  max-width: min(100%, 720px);
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.detail-grid div {
+  min-width: 0;
+  padding: 10px 0;
+  border-bottom: 1px solid #e5ebf0;
+}
+
+.detail-grid div > span,
+.detail-grid strong {
+  display: block;
+}
+
+.detail-grid div > span {
+  color: #5d6b78;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.detail-grid strong {
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+
+.attempt-table td {
+  max-width: 300px;
+}
+
 .status-pill {
   display: inline-flex;
   align-items: center;
@@ -284,8 +385,22 @@ tr:last-child td {
   }
 
   .summary-grid,
-  .two-column {
+  .two-column,
+  .detail-grid {
     grid-template-columns: 1fr;
+  }
+
+  .launcher-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .detail-run-id {
+    text-align: left;
   }
 
   .control-strip label {

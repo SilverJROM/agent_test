@@ -1,5 +1,15 @@
 import { Injectable } from "@angular/core";
-import type { AuthStatusResponse, DashboardData, Gate, ModelProfile, Run, Runner } from "./api-types";
+import type {
+  AuthStatusResponse,
+  DashboardData,
+  ExecuteRunRequest,
+  ExecuteRunResponse,
+  Gate,
+  ModelProfile,
+  Run,
+  RunAttempt,
+  Runner
+} from "./api-types";
 
 @Injectable({ providedIn: "root" })
 export class ApiClientService {
@@ -38,6 +48,18 @@ export class ApiClientService {
       gates: gates.gates,
       runs: runs.runs
     };
+  }
+
+  public async executeRun(request: ExecuteRunRequest): Promise<ExecuteRunResponse> {
+    return this.request<ExecuteRunResponse>("/runs/execute", {
+      method: "POST",
+      body: JSON.stringify(request)
+    });
+  }
+
+  public async runAttempts(runId: string): Promise<RunAttempt[]> {
+    const response = await this.request<{ attempts: RunAttempt[] }>(`/runs/${encodeURIComponent(runId)}/attempts`);
+    return response.attempts;
   }
 
   private async request<T>(path: string, init: RequestInit = {}): Promise<T> {
