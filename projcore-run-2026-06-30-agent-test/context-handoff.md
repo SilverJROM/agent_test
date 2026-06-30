@@ -24,7 +24,8 @@ Accepted batches:
 - B4b: persisted run execution lifecycle verified. Authenticated `POST /api/runs/execute` resolves model/runner/gate metadata, executes deterministic generic CLI attempts in isolated gate workspaces, persists run/attempt history, writes prompt artifacts, enforces manifest `maxAttempts`, cleans workspaces, and never calls real Kloo/model/network in tests.
 - B5a: Angular authenticated dashboard shell verified. `apps/web` is now a standalone Angular 19 app with same-origin `/api` dev proxy, login/logout/status, persisted API base, summary counts, read-only models/runners/gates/recent runs lists, desktop/mobile screenshots, and live web-origin auth smoke.
 - B5b: run launcher and result detail views verified. Authenticated users can choose active model/gate, set optional max attempts/timeout/keep-workspace settings, execute through `POST /api/runs/execute`, select returned or persisted runs, and view run detail plus attempt rows loaded from `/api/runs/:runId/attempts`. Opus validation confirmed web 9/9, full build/test/doctor green, no frontend shell/runtime coupling, and corrected mobile run id rendering.
+- B5c: roster/history filters and latest summaries verified. UI now supports model filters for provider, runner, cost tier, RAM bucket, capability, and latest status; run filters for model/gate/status; clear filters; data-derived filter options; latest result columns; filtered empty states; and responsive desktop/mobile screenshot proof. Opus validation confirmed web 13/13, full build/test/doctor green, and scope clean.
 
 Next batch:
 
-- B5c: add roster/history filters and latest pass/fail summaries.
+- B6: add reports, doctor scripts, documentation, and end-to-end smoke validation.

@@ -131,3 +131,14 @@
 [projcore callback] validator batch-5b STATUS: WORKING — Reading brief + B5b sources; starting independent validation of run launcher and result detail views
 [projcore callback] validator batch-5b STATUS: REPRO-CLEARED-ON-LOCAL — B5b PASS: launcher uses active dropdowns+executeRun (no shell), settings map correctly, recent-run loads /attempts, mobile run-id not clipped. web 9/9, build/test/doctor PASS, scope clean.
 [projcore ACK] validator batch-5b RECEIVED REPRO-CLEARED-ON-LOCAL 2026-06-30T03:21:07Z
+[projcore DISPATCH] implementer batch-5c DISPATCH-batch-5c-implementer-640795-1782789909
+[projcore callback] implementer batch-5c STATUS: WORKING — reading brief and project contracts for plan
+[projcore callback] implementer batch-5c STATUS: PROPOSED — client-side dashboard filters and latest run summaries
+[projcore APPROVED-PLAN] implementer batch-5c 2026-06-30T03:27:00Z — Plan approved. Keep B5c client-side: filter state/options, filtered model/run views, latest summaries, focused tests, responsive UI, artifacts. No backend, runner, gate, Kloo/model runtime, report export, or B6 docs changes.
+[projcore callback] implementer batch-5c STATUS: WORKING — implementing approved client-side filters
+[projcore callback] implementer batch-5c STATUS: DONE — client-side filters/latest summaries implemented and verified
+[projcore ACK] implementer batch-5c RECEIVED DONE 2026-06-30T03:39:08Z
+[projcore DISPATCH] validator batch-5c DISPATCH-batch-5c-validator-662480-1782790898
+[projcore callback] validator batch-5c STATUS: WORKING — Starting independent validation of B5c roster/history filters and latest summaries
+[projcore callback] validator batch-5c STATUS: REPRO-CLEARED-ON-LOCAL — B5c verified at a5d21a1: web 13/13, test+build+doctor PASS; roster/history filters, clear, data-derived options, latest summary, stable detail, empty states OK; mobile fits, overflow in wrappers
+[projcore ACK] validator batch-5c RECEIVED REPRO-CLEARED-ON-LOCAL 2026-06-30T03:45:22Z

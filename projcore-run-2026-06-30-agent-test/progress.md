@@ -147,3 +147,11 @@ batch-5b-c1 dispatched_at: 2026-06-30T03:06:51Z estimate_min: 15 bucket: SHORT �
 [overmind] 2026-06-30T03:17:50+00:00 sync OK current='Add run launcher and result detail views backed by execution API' tasks=11
 [projcore PASS] batch-5b 2026-06-30T03:22:52Z — Opus validated run launcher/detail: web 9/9, full build/test/doctor PASS, screenshots corrected, R7/R8/R9/R12 evidence updated.
 [overmind] 2026-06-30T03:23:34+00:00 sync OK current='Add roster/history filters and latest pass/fail summaries' tasks=11
+batch-5c dispatched_at: 2026-06-30T03:41:38Z estimate_min: 25 bucket: SHORT — Validate roster/history filters and latest pass/fail summaries
+[overmind] 2026-06-30T03:25:12+00:00 sync OK current='Add roster/history filters and latest pass/fail summaries' tasks=11
+[overmind] 2026-06-30T03:25:12+00:00 sync OK current='Add roster/history filters and latest pass/fail summaries' tasks=11
+[overmind] 2026-06-30T03:25:12+00:00 sync OK current='Add roster/history filters and latest pass/fail summaries' tasks=11
+[overmind] 2026-06-30T03:41:41+00:00 sync OK current='Add roster/history filters and latest pass/fail summaries' tasks=11
+[overmind] 2026-06-30T03:41:41+00:00 sync OK current='Add roster/history filters and latest pass/fail summaries' tasks=11
+[overmind] 2026-06-30T03:41:41+00:00 sync OK current='Add roster/history filters and latest pass/fail summaries' tasks=11
+[projcore PASS] batch-5c 2026-06-30T03:46:16Z — Opus validated roster/history filters and latest summaries: web 13/13, full build/test/doctor PASS, screenshots acceptable, R3/R8/R9 evidence updated.
