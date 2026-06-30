@@ -1,0 +1,207 @@
+<main class="app-shell">
+  <header class="topbar">
+    <div>
+      <h1>agent_test</h1>
+      <p>Local agent test dashboard</p>
+    </div>
+    <div class="topbar-actions">
+      <span class="status-pill" [class]="statusClass(authenticated ? 'authenticated' : 'unauthenticated')">
+        API {{ authenticated ? "authenticated" : "locked" }}
+      </span>
+      <button *ngIf="authenticated" type="button" class="secondary-button" (click)="logout()" [disabled]="authLoading">
+        Logout
+      </button>
+    </div>
+  </header>
+
+  <section class="control-strip" aria-label="API connection">
+    <label>
+      <span>API base</span>
+      <input
+        name="apiBase"
+        [(ngModel)]="apiBase"
+        (blur)="applyApiBase()"
+        (keydown.enter)="applyApiBase()"
+        placeholder="/api"
+      >
+    </label>
+    <button type="button" class="secondary-button" (click)="applyApiBase()" [disabled]="authLoading">
+      Apply
+    </button>
+    <button *ngIf="authenticated" type="button" class="secondary-button" (click)="refresh()" [disabled]="dashboardLoading">
+      Refresh
+    </button>
+  </section>
+
+  <p *ngIf="authError" class="alert">{{ authError }}</p>
+
+  <section *ngIf="!authenticated" class="login-panel" aria-label="Login">
+    <form (ngSubmit)="login()">
+      <h2>Local login</h2>
+      <label>
+        <span>Password</span>
+        <input name="password" type="password" [(ngModel)]="password" autocomplete="current-password" required>
+      </label>
+      <button type="submit" [disabled]="authLoading || password.length === 0">
+        {{ authLoading ? "Checking..." : "Login" }}
+      </button>
+    </form>
+  </section>
+
+  <section *ngIf="authenticated" class="dashboard" aria-label="Dashboard">
+    <div class="summary-grid">
+      <div class="metric">
+        <span>Models</span>
+        <strong>{{ countDashboardData(data).models }}</strong>
+      </div>
+      <div class="metric">
+        <span>Runners</span>
+        <strong>{{ countDashboardData(data).runners }}</strong>
+      </div>
+      <div class="metric">
+        <span>Gates</span>
+        <strong>{{ countDashboardData(data).gates }}</strong>
+      </div>
+      <div class="metric">
+        <span>Runs</span>
+        <strong>{{ countDashboardData(data).runs }}</strong>
+      </div>
+    </div>
+
+    <p *ngIf="dashboardLoading" class="muted-state">Loading dashboard data...</p>
+    <p *ngIf="dashboardError" class="alert">{{ dashboardError }}</p>
+
+    <section class="data-section">
+      <div class="section-heading">
+        <h2>Models</h2>
+        <span>{{ data.models.length }} configured</span>
+      </div>
+      <p *ngIf="!dashboardLoading && data.models.length === 0" class="muted-state">No models configured.</p>
+      <div *ngIf="data.models.length > 0" class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Provider</th>
+              <th>Runner</th>
+              <th>Context</th>
+              <th>Cost</th>
+              <th>Capabilities</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let model of data.models">
+              <td>
+                <strong>{{ model.displayName }}</strong>
+                <small>{{ model.modelAlias }}</small>
+              </td>
+              <td>{{ model.provider }}</td>
+              <td>{{ model.runnerId }}</td>
+              <td>{{ model.contextWindow || "-" }}</td>
+              <td>{{ model.costTier }}</td>
+              <td>{{ model.capabilities.length ? model.capabilities.join(", ") : "-" }}</td>
+              <td><span class="status-pill" [class]="statusClass(model.active ? 'active' : 'inactive')">{{ model.active ? "active" : "inactive" }}</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="data-section two-column">
+      <div>
+        <div class="section-heading">
+          <h2>Runners</h2>
+          <span>{{ data.runners.length }} configured</span>
+        </div>
+        <p *ngIf="!dashboardLoading && data.runners.length === 0" class="muted-state">No runners configured.</p>
+        <div *ngIf="data.runners.length > 0" class="table-wrap compact">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Kind</th>
+                <th>Mode</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let runner of data.runners">
+                <td>
+                  <strong>{{ runner.displayName }}</strong>
+                  <small>{{ runner.id }}</small>
+                </td>
+                <td>{{ runner.kind }}</td>
+                <td>{{ runner.mode }}</td>
+                <td><span class="status-pill" [class]="statusClass(runner.active ? 'active' : 'inactive')">{{ runner.active ? "active" : "inactive" }}</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-heading">
+          <h2>Gates</h2>
+          <span>{{ data.gates.length }} configured</span>
+        </div>
+        <p *ngIf="!dashboardLoading && data.gates.length === 0" class="muted-state">No gates configured.</p>
+        <div *ngIf="data.gates.length > 0" class="table-wrap compact">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Difficulty</th>
+                <th>Tags</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let gate of data.gates">
+                <td>
+                  <strong>{{ gate.displayName }}</strong>
+                  <small>{{ gate.id }}</small>
+                </td>
+                <td>{{ gate.difficulty || "-" }}</td>
+                <td>{{ gate.tags.length ? gate.tags.join(", ") : "-" }}</td>
+                <td><span class="status-pill" [class]="statusClass(gate.active ? 'active' : 'inactive')">{{ gate.active ? "active" : "inactive" }}</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="data-section">
+      <div class="section-heading">
+        <h2>Recent runs</h2>
+        <span>{{ recentRuns(data.runs).length }} shown</span>
+      </div>
+      <p *ngIf="!dashboardLoading && data.runs.length === 0" class="muted-state">No runs recorded.</p>
+      <div *ngIf="data.runs.length > 0" class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Run</th>
+              <th>Model</th>
+              <th>Gate</th>
+              <th>Status</th>
+              <th>Duration</th>
+              <th>Created</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let run of recentRuns(data.runs)">
+              <td>{{ run.id }}</td>
+              <td>{{ run.modelId }}</td>
+              <td>{{ run.gateId }}</td>
+              <td><span class="status-pill" [class]="statusClass(run.status)">{{ run.status }}</span></td>
+              <td>{{ formatDuration(run.durationMs) }}</td>
+              <td>{{ run.createdAt | date: "short" }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </section>
+</main>

@@ -3,11 +3,24 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "tsc -p tsconfig.json --watch --preserveWatchOutput false",
-    "build": "tsc -p tsconfig.json",
-    "test": "corepack pnpm run build"
+    "dev": "ng serve --host ${AGENT_TEST_BIND_HOST:-127.0.0.1} --port ${AGENT_TEST_WEB_PORT:-4200} --configuration development",
+    "build": "ng build --configuration production",
+    "test": "corepack pnpm run build && tsc -p tsconfig.test.json && node --test dist-test/*.test.js"
   },
   "devDependencies": {
-    "typescript": "^5.6.3"
+    "@angular-devkit/build-angular": "19.2.14",
+    "@angular/cli": "19.2.14",
+    "@angular/compiler-cli": "19.2.14",
+    "typescript": "5.8.3"
+  },
+  "dependencies": {
+    "@angular/common": "19.2.14",
+    "@angular/compiler": "19.2.14",
+    "@angular/core": "19.2.14",
+    "@angular/forms": "19.2.14",
+    "@angular/platform-browser": "19.2.14",
+    "rxjs": "7.8.2",
+    "tslib": "2.8.1",
+    "zone.js": "0.15.1"
   }
 }

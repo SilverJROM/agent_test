@@ -1,1 +1,6 @@
-console.info("agent_test web scaffold placeholder: ready for Angular replacement in later batch.");
+import { bootstrapApplication } from "@angular/platform-browser";
+import { AppComponent } from "./app/app.component";
+
+bootstrapApplication(AppComponent).catch((error: unknown) => {
+  console.error(error);
+});

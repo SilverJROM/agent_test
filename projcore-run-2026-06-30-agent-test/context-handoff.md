@@ -22,7 +22,8 @@ Accepted batches:
 - B3c: Cards Gate 5/6 cleanroom fixtures verified after one correction loop. Final validation proves incomplete seeds fail deterministically and known-good temp-copy solutions pass 4/4 for Lucky9 core, Pusoy Dos rules, Lucky9 table, and Pusoy Dos table.
 - B4a: runner adapter package verified. Generic CLI executes structured argv in workspace; Kloo adapter builds headless commands and tmux launch metadata; process mode uses no-shell spawn; result shape is ready for B4b persistence.
 - B4b: persisted run execution lifecycle verified. Authenticated `POST /api/runs/execute` resolves model/runner/gate metadata, executes deterministic generic CLI attempts in isolated gate workspaces, persists run/attempt history, writes prompt artifacts, enforces manifest `maxAttempts`, cleans workspaces, and never calls real Kloo/model/network in tests.
+- B5a: Angular authenticated dashboard shell verified. `apps/web` is now a standalone Angular 19 app with same-origin `/api` dev proxy, login/logout/status, persisted API base, summary counts, read-only models/runners/gates/recent runs lists, desktop/mobile screenshots, and live web-origin auth smoke.
 
 Next batch:
 
-- B5: build Angular dashboard/configuration/launcher/results/filters on top of the verified metadata and execution APIs.
+- B5b: add run launcher and result detail views backed by the verified execution API.

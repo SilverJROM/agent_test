@@ -99,3 +99,15 @@
 [projcore callback] validator batch-4b STATUS: WORKING — Starting independent B4b run-lifecycle validation
 [projcore callback] validator batch-4b STATUS: REPRO-CLEARED-ON-LOCAL — B4b PASS: api/full tests green; direct executeRun probe confirms auth, persistence, maxAttempts cap, workspace cleanup, no real model calls
 [projcore ACK] validator batch-4b RECEIVED REPRO-CLEARED-ON-LOCAL 2026-06-30T02:13:14Z
+[projcore DISPATCH] implementer batch-5a DISPATCH-batch-5a-implementer-516492-1782785927
+[projcore callback] implementer batch-5a STATUS: WORKING — Reading B5a brief and referenced files before plan proposal
+[projcore callback] implementer batch-5a STATUS: PROPOSED — Build Angular shell with auth, persisted API base, metadata summaries and lists
+[projcore APPROVED-PLAN] implementer batch-5a 2026-06-30T02:20:29Z — Plan approved. Build Angular standalone shell only: auth/API base, summaries, metadata lists, build/test/artifacts. No launcher, advanced filters, reports, or backend contract changes.
+[projcore callback] implementer batch-5a STATUS: WORKING — Implementing approved Angular dashboard shell
+[projcore callback] implementer batch-5a STATUS: DONE — Angular auth dashboard shell implemented with metadata lists, tests, artifacts, and screenshots
+[projcore ACK] implementer batch-5a RECEIVED DONE 2026-06-30T02:33:14Z
+[projcore DISPATCH] validator batch-5a DISPATCH-batch-5a-validator-533333-1782786910
+[projcore callback] validator batch-5a STATUS: WORKING — Starting independent B5a Angular dashboard shell validation
+[overmind REGISTER-REJECTED] no-project-for-run-dir — JROM must create the project for /home/agjrom/websites/agent_test via the dashboard before this run can register. Suggested slug: agent_test. Run: /home/agjrom/websites/agent_test/projcore-run-2026-06-30-agent-test.
+[projcore callback] validator batch-5a STATUS: REPRO-CLEARED-ON-LOCAL — B5a PASS: web 6/6 + full build/test/doctor green; real Angular app, env-driven dev/proxy; live web-origin smoke confirms auth lifecycle + API-only; no shell/model; screenshots clean
+[projcore ACK] validator batch-5a RECEIVED REPRO-CLEARED-ON-LOCAL 2026-06-30T02:39:41Z

@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "dist-test",
+    "types": ["node"],
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext"
+  },
+  "include": [
+    "src/app/api-base.ts",
+    "src/app/dashboard-view-model.ts",
+    "src/app/*.test.ts"
+  ]
+}

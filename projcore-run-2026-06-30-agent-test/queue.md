@@ -7,5 +7,7 @@
 - [done] B3c: Add Cards Gate 5/6 cleanroom Lucky9/Pusoy Dos fixture manifests and locked verifiers (est: 35m)
 - [done] B4a: Add Kloo and generic CLI runner adapters in `packages/runner` (est: 30m)
 - [done] B4b: Add persisted run execution lifecycle and attempt tracking (est: 35m)
-- [pending] B5: Build Angular dashboard, configuration, launcher, results, and filters (est: 50m)
+- [done] B5a: Convert web placeholder into Angular authenticated dashboard shell with metadata lists (est: 35m)
+- [pending] B5b: Add run launcher and result detail views backed by execution API (est: 35m)
+- [pending] B5c: Add roster/history filters and latest pass/fail summaries (est: 30m)
 - [pending] B6: Add reports, doctor scripts, documentation, and end-to-end smoke validation (est: 35m)
