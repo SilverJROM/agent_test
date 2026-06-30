@@ -79,3 +79,12 @@
 [projcore DISPATCH] validator batch-3c DISPATCH-batch-3c-validator-477555-1782783650
 [projcore callback] validator batch-3c STATUS: REPRO-CLEARED-ON-LOCAL — B3c corrected verifiers pass build test doctor and known-good probe
 [projcore ACK] validator batch-3c RECEIVED REPRO-CLEARED-ON-LOCAL 2026-06-30T01:44:17Z
+[projcore DISPATCH] implementer batch-4a DISPATCH-batch-4a-implementer-484045-1782784005
+[projcore callback] implementer batch-4a STATUS: PROPOSED — Planned runner adapter package
+[projcore callback] implementer batch-4a STATUS: WORKING — Implementing approved runner adapter package
+[projcore callback] implementer batch-4a STATUS: DONE — Implemented runner adapters with tests and artifacts
+[projcore ACK] implementer batch-4a RECEIVED DONE 2026-06-30T01:56:28Z
+[projcore DISPATCH] validator batch-4a DISPATCH-batch-4a-validator-495829-1782784661
+[projcore callback] validator batch-4a STATUS: WORKING — Starting independent B4a validation
+[projcore callback] validator batch-4a STATUS: REPRO-CLEARED-ON-LOCAL — B4a runner adapters PASS: 6/6 runner + workspace build/test/doctor green; no-shell spawn verified; probes (cmd-not-found, truncation, tmux sanitize) pass; scope packages/runner + B4a artifacts
+[projcore ACK] validator batch-4a RECEIVED REPRO-CLEARED-ON-LOCAL 2026-06-30T02:00:13Z

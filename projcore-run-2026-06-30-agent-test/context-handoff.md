@@ -20,7 +20,8 @@ Accepted batches:
 - B3a: gate manifest loader and cheap Gate 0/1 fixtures verified.
 - B3b: isolated workspace/verifier execution, path safety, snapshots, cleanup, and no-shell command execution verified.
 - B3c: Cards Gate 5/6 cleanroom fixtures verified after one correction loop. Final validation proves incomplete seeds fail deterministically and known-good temp-copy solutions pass 4/4 for Lucky9 core, Pusoy Dos rules, Lucky9 table, and Pusoy Dos table.
+- B4a: runner adapter package verified. Generic CLI executes structured argv in workspace; Kloo adapter builds headless commands and tmux launch metadata; process mode uses no-shell spawn; result shape is ready for B4b persistence.
 
 Next batch:
 
-- B4: add Kloo and generic CLI runner adapters with attempt tracking. Build on `packages/gates` primitives from B3b/B3c and keep adapters isolated from API/UI.
+- B4b: add persisted run execution lifecycle and attempt tracking. Build on `packages/gates` primitives from B3b/B3c and `packages/runner` adapters from B4a.
