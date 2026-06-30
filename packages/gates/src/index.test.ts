@@ -3,11 +3,66 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
-import { loadGateManifests } from "./index";
+import {
+  assertSafeRelativePath,
+  classifyWorkspaceChanges,
+  createGateWorkspace,
+  executeGateVerifierAttempt,
+  type GateManifest,
+  loadGateManifests,
+  snapshotWorkspace
+} from "./index";
 
 const writeManifest = (folder: string, manifest: string): void => {
   const manifestPath = path.join(folder, "manifest.json");
   fs.writeFileSync(manifestPath, manifest, "utf8");
+};
+
+const makeTempDir = (label: string): string => {
+  return fs.mkdtempSync(path.join(os.tmpdir(), `agent-test-gates-${label}-`));
+};
+
+const writeSeed = (root: string): string => {
+  const sourceDir = path.join(root, "source");
+  fs.mkdirSync(path.join(sourceDir, "src"), { recursive: true });
+  fs.writeFileSync(path.join(sourceDir, "README.md"), "seed-readme\n", "utf8");
+  fs.writeFileSync(path.join(sourceDir, "src", "app.ts"), "export const value = 1;\n", "utf8");
+  fs.writeFileSync(path.join(sourceDir, "locked.txt"), "do not edit\n", "utf8");
+  return sourceDir;
+};
+
+const manifestWithCommand = (
+  commandScript: string,
+  overrides: Partial<GateManifest> = {}
+): GateManifest => {
+  return {
+    id: "test-gate",
+    name: "Test Gate",
+    description: "Test manifest",
+    difficulty: "smoke",
+    tags: ["test"],
+    tasks: [
+      {
+        id: "task",
+        prompt: "make the requested deterministic edit"
+      }
+    ],
+    allowedPaths: ["README.md"],
+    protectedPaths: ["locked.txt"],
+    verifierCommands: [
+      {
+        command: process.execPath,
+        args: ["-e", commandScript],
+        timeoutMs: 2000
+      }
+    ],
+    maxAttempts: 1,
+    cleanupBehavior: "always",
+    defaultRunPolicy: {
+      stopOnFailure: true
+    },
+    ...overrides
+  };
 };
 
 test("loads built-in gate fixtures", () => {
@@ -93,4 +148,182 @@ test("rejects duplicate gate ids", () => {
   assert.throws(() => {
     loadGateManifests({ rootDir: directory });
   }, /Duplicate gate id 'duplicate-id'/);
+});
+
+test("workspace copy is isolated from source", () => {
+  const root = makeTempDir("workspace-isolated");
+  const sourceDir = writeSeed(root);
+  const workspaceRoot = path.join(root, "workspaces");
+  const { workspaceDir } = createGateWorkspace({
+    sourceDir,
+    workspaceRoot,
+    workspaceId: "attempt-1"
+  });
+
+  fs.writeFileSync(path.join(workspaceDir, "README.md"), "workspace changed\n", "utf8");
+
+  assert.equal(fs.readFileSync(path.join(sourceDir, "README.md"), "utf8"), "seed-readme\n");
+  assert.equal(fs.readFileSync(path.join(workspaceDir, "README.md"), "utf8"), "workspace changed\n");
+  assert.deepEqual(
+    snapshotWorkspace(workspaceDir).map((entry) => entry.path),
+    ["locked.txt", "README.md", "src/app.ts"]
+  );
+});
+
+test("allowed edits pass and cleanup removes workspace", async () => {
+  const root = makeTempDir("allowed-pass");
+  const sourceDir = writeSeed(root);
+  const workspaceRoot = path.join(root, "workspaces");
+  const manifest = manifestWithCommand("require('node:fs').writeFileSync('README.md', 'allowed\\n')");
+
+  const result = await executeGateVerifierAttempt({
+    manifest,
+    sourceDir,
+    workspaceRoot,
+    workspaceId: "attempt-allowed"
+  });
+
+  assert.equal(result.passed, true);
+  assert.deepEqual(result.changedFiles, ["README.md"]);
+  assert.deepEqual(result.protectedEdits, []);
+  assert.deepEqual(result.outsideAllowedEdits, []);
+  assert.equal(result.cleanedUp, true);
+  assert.equal(fs.existsSync(result.workspaceDir), false);
+  assert.equal(fs.readFileSync(path.join(sourceDir, "README.md"), "utf8"), "seed-readme\n");
+});
+
+test("protected edits fail and are reported even when otherwise allowed", async () => {
+  const root = makeTempDir("protected-fail");
+  const sourceDir = writeSeed(root);
+  const manifest = manifestWithCommand("require('node:fs').writeFileSync('locked.txt', 'changed\\n')", {
+    allowedPaths: ["README.md", "locked.txt"],
+    protectedPaths: ["locked.txt"],
+    cleanupBehavior: "never"
+  });
+
+  const result = await executeGateVerifierAttempt({
+    manifest,
+    sourceDir,
+    workspaceRoot: path.join(root, "workspaces"),
+    workspaceId: "attempt-protected"
+  });
+
+  assert.equal(result.passed, false);
+  assert.deepEqual(result.changedFiles, ["locked.txt"]);
+  assert.deepEqual(result.protectedEdits, ["locked.txt"]);
+  assert.deepEqual(result.outsideAllowedEdits, []);
+  assert.deepEqual(result.failureReasons, ["protected-path-edited"]);
+  assert.equal(result.cleanedUp, false);
+  assert.equal(fs.existsSync(result.workspaceDir), true);
+});
+
+test("outside-allowed edits fail and are reported", async () => {
+  const root = makeTempDir("outside-fail");
+  const sourceDir = writeSeed(root);
+  const manifest = manifestWithCommand("require('node:fs').writeFileSync('src/app.ts', 'changed\\n')", {
+    allowedPaths: ["README.md"],
+    cleanupBehavior: "never"
+  });
+
+  const result = await executeGateVerifierAttempt({
+    manifest,
+    sourceDir,
+    workspaceRoot: path.join(root, "workspaces"),
+    workspaceId: "attempt-outside"
+  });
+
+  assert.equal(result.passed, false);
+  assert.deepEqual(result.changedFiles, ["src/app.ts"]);
+  assert.deepEqual(result.protectedEdits, []);
+  assert.deepEqual(result.outsideAllowedEdits, ["src/app.ts"]);
+  assert.deepEqual(result.failureReasons, ["outside-allowed-path-edited"]);
+});
+
+test("verifier failure captures exit status and deterministic log excerpts", async () => {
+  const root = makeTempDir("verifier-fail");
+  const sourceDir = writeSeed(root);
+  const manifest = manifestWithCommand(
+    "console.log('stdout-abcdef'); console.error('stderr-abcdef'); process.exit(7)",
+    {
+      cleanupBehavior: "never"
+    }
+  );
+
+  const result = await executeGateVerifierAttempt({
+    manifest,
+    sourceDir,
+    workspaceRoot: path.join(root, "workspaces"),
+    workspaceId: "attempt-verifier-fail",
+    maxLogBytes: 10
+  });
+
+  assert.equal(result.passed, false);
+  assert.deepEqual(result.failureReasons, ["verifier-failed"]);
+  assert.equal(result.verifier.commands.length, 1);
+  assert.equal(result.verifier.commands[0]?.exitCode, 7);
+  assert.equal(result.verifier.commands[0]?.stdoutExcerpt, "stdout-abc");
+  assert.equal(result.verifier.commands[0]?.stderrExcerpt, "stderr-abc");
+  assert.equal(result.verifier.commands[0]?.timedOut, false);
+});
+
+test("verifier timeout is captured deterministically", async () => {
+  const root = makeTempDir("verifier-timeout");
+  const sourceDir = writeSeed(root);
+  const manifest = manifestWithCommand("setTimeout(() => console.log('late'), 2000)", {
+    verifierCommands: [
+      {
+        command: process.execPath,
+        args: ["-e", "setTimeout(() => console.log('late'), 2000)"],
+        timeoutMs: 50
+      }
+    ],
+    cleanupBehavior: "never"
+  });
+
+  const result = await executeGateVerifierAttempt({
+    manifest,
+    sourceDir,
+    workspaceRoot: path.join(root, "workspaces"),
+    workspaceId: "attempt-timeout"
+  });
+
+  assert.equal(result.passed, false);
+  assert.equal(result.verifier.commands[0]?.timedOut, true);
+  assert.deepEqual(result.failureReasons, ["verifier-failed"]);
+});
+
+test("cleanup keeps workspace when keep flag is set", async () => {
+  const root = makeTempDir("keep-workspace");
+  const sourceDir = writeSeed(root);
+  const manifest = manifestWithCommand("console.log('ok')");
+
+  const result = await executeGateVerifierAttempt({
+    manifest,
+    sourceDir,
+    workspaceRoot: path.join(root, "workspaces"),
+    workspaceId: "attempt-keep",
+    keepWorkspace: true
+  });
+
+  assert.equal(result.passed, true);
+  assert.equal(result.cleanedUp, false);
+  assert.equal(fs.existsSync(result.workspaceDir), true);
+});
+
+test("path handling rejects absolute paths, traversal, and escaped workspace paths", () => {
+  assert.throws(() => assertSafeRelativePath("/tmp/file"), /must not be absolute/);
+  assert.throws(() => assertSafeRelativePath("../secret"), /must not contain traversal/);
+  assert.throws(
+    () => classifyWorkspaceChanges([{ path: "../secret", status: "modified" }], ["README.md"], []),
+    /must not contain traversal/
+  );
+  assert.throws(
+    () =>
+      createGateWorkspace({
+        sourceDir: "/tmp",
+        workspaceRoot: makeTempDir("path-reject"),
+        workspaceId: "../escape"
+      }),
+    /must not contain traversal/
+  );
 });
