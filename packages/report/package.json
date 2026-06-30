@@ -6,7 +6,10 @@
   "types": "dist/index.d.ts",
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "test": "corepack pnpm run build"
+    "test": "corepack pnpm run build && node --test dist/*.test.js"
+  },
+  "dependencies": {
+    "@agent-test/core": "workspace:*"
   },
   "devDependencies": {
     "typescript": "^5.6.3"

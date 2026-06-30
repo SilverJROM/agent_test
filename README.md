@@ -1,77 +1,129 @@
 # agent_test
 
-Local-first v1 app scaffold for testing coding agents on your own machine.
+Local-first web app for benchmarking coding agents against deterministic gates.
 
-## What this is
+`agent_test` runs on your machine or LAN. It provides an Angular dashboard, authenticated Express API, SQLite persistence, runner adapters, reusable gate fixtures, local smoke validation, diagnostics, and deterministic report exports.
 
-`agent_test` is a lightweight monorepo foundation for running local agent experiments.
-It runs web and API surfaces from your local host or LAN without requiring any remote service to start.
+## Requirements
 
-## Structure
+- Node.js 18.18 or newer
+- Corepack
+- pnpm 9.x through Corepack or a global pnpm install
+- Linux or macOS shell environment
 
-- `apps/web` — web app package (placeholder entry points)
-- `apps/api` — api app package (placeholder entry points)
-- `packages/core` — shared domain/library code
-- `packages/db` — database abstraction placeholder
-- `packages/gates` — gate orchestration placeholder
-- `packages/runner` — runner abstraction placeholder
-- `packages/report` — reporting abstraction placeholder
-- `gates` — future gate configuration workspace
-- `data` — runtime data cache/workspace support
-- `results` — run results and artifacts (runtime generated)
-- `workspaces` — local workspace storage
-
-## Requirements coverage (R1, R10, R12)
-
-- R1: local-first install and start flow that runs on the developer machine and can bind to LAN.
-- R10: friend-friendly install, diagnostics, and start scripts for cloning and running.
-- R12: package boundaries that keep API, runner, and reports separable for a future Cloudflare control-plane split.
+No cloud service is required for local startup or smoke validation.
 
 ## Quickstart
 
-1. Clone repository
-2. Copy environment defaults:
-
 ```bash
 cp .env.example .env
-```
-
-3. Run install helper:
-
-```bash
 bash ./scripts/install.sh
+corepack pnpm run doctor
+corepack pnpm start
 ```
 
-4. Run diagnostics if needed:
+Open the web dashboard at `http://127.0.0.1:4200` when binding locally. If `.env` uses `AGENT_TEST_BIND_HOST=0.0.0.0`, open the machine's LAN address on the configured web port.
+
+The default local password in `.env.example` is:
+
+```text
+change-me-local-password
+```
+
+Change `AGENT_TEST_LOCAL_PASSWORD` and `AGENT_TEST_AUTH_SECRET` before sharing the app on a LAN.
+
+## App Structure
+
+- `apps/web` — Angular dashboard for auth, roster, launch, filters, run history, and run details.
+- `apps/api` — Express API with cookie auth, metadata CRUD, run execution, and attempt history.
+- `packages/core` — shared TypeScript schemas and domain types.
+- `packages/db` — SQLite migrations, repositories, and roster import.
+- `packages/gates` — gate manifests, workspace copy/classification, verifier execution, cleanup.
+- `packages/runner` — `generic-cli` and `kloo` runner adapter contracts.
+- `packages/report` — markdown, CSV, and JSON exports for persisted result history.
+- `scripts` — install, start, doctor, and local smoke validation.
+- `configs/roster.example.json` — sample runner/model/gate roster import.
+- `data`, `results`, `workspaces` — local runtime directories.
+
+## Environment
+
+Copy `.env.example` to `.env`.
+
+Important variables:
+
+- `AGENT_TEST_BIND_HOST` — `127.0.0.1` for local-only, `0.0.0.0` for LAN.
+- `AGENT_TEST_WEB_PORT` — Angular dev server port.
+- `AGENT_TEST_API_PORT` — API port.
+- `AGENT_TEST_LOCAL_PASSWORD` — local dashboard/API login password.
+- `AGENT_TEST_AUTH_SECRET` — HMAC cookie secret; must be at least 32 characters.
+- `AGENT_TEST_DATA_DIR` — SQLite and runtime data root.
+- `AGENT_TEST_DB_PATH` — optional explicit SQLite DB path.
+- `AGENT_TEST_SEED_CONFIG` — optional roster JSON loaded on API startup.
+- `KLOO_COMMAND` — optional Kloo executable name/path.
+- `AGENT_TEST_REQUIRE_KLOO=true` — makes doctor fail if Kloo is missing.
+
+Doctor never prints secret values.
+
+## Running
+
+Start web and API together:
 
 ```bash
-pnpm run doctor
+corepack pnpm start
 ```
 
-5. Start both local surfaces:
+Start package dev commands directly:
 
 ```bash
-pnpm start
+corepack pnpm --parallel --filter @agent-test/web --filter @agent-test/api run dev
 ```
 
-`pnpm start` runs through `scripts/start.sh` and binds to the host in `.env`.
-To enable LAN access, set `AGENT_TEST_BIND_HOST=0.0.0.0` in `.env` (default).
+The web app uses same-origin `/api` calls through the Angular proxy in development.
 
-If `pnpm` is not installed globally, `scripts/install.sh` will activate it using `corepack`.
+## Configuration Flow
 
-## Local-first run strategy
+Use `configs/roster.example.json` as the shape for local runners, models, and gates:
 
-The foundation is intentionally small in B1. The first milestone keeps startup and install paths deterministic:
-- one workspace install path (`pnpm install`)
-- one command to boot web+api in local mode
-- explicit local ports and host binding via `.env`
-- explicit docs for next-step execution paths
+- runners describe the executable adapter (`generic-cli`, `kloo`, or manual metadata);
+- models point at a runner and carry provider/cost/capability metadata;
+- gates describe available benchmark entries in the dashboard.
 
-## Cloudflare portability note
+The API imports `AGENT_TEST_SEED_CONFIG` on startup when configured.
 
-Boundary separation is explicitly enforced:
-- API, runner, gate, and reporting live in dedicated packages
-- web is isolated to its own workspace package
-- runner and gate packages do not depend on Cloudflare runtime primitives
+## Validation Commands
 
-This keeps future extraction to edge workers or Cloudflare services straightforward without changing the monorepo contract.
+```bash
+corepack pnpm run doctor
+corepack pnpm --filter @agent-test/report run test
+corepack pnpm run build
+corepack pnpm run test
+corepack pnpm run smoke:local
+```
+
+`smoke:local` builds the repo, creates a temp SQLite DB, starts the API app in-process, authenticates over HTTP, executes a deterministic `generic-cli` run with Node, verifies persisted run/attempt history, exports markdown/CSV/JSON reports, checks artifact presence and workspace cleanup, then removes temp files.
+
+The smoke command does not call Kloo, OpenRouter, llama.cpp, remote models, or network providers.
+
+## Report Exports
+
+`packages/report` exports:
+
+- `exportReportMarkdown(input)`
+- `exportReportCsv(input)`
+- `exportReportJson(input)`
+- `createReportJson(input)`
+
+Inputs are existing core types: runs, attempts, models, gates, and runners. Exports use stable run ordering, grouped attempts, CSV escaping, status/model/runner/gate summaries, durations, token/cost fields, errors, and artifact paths.
+
+See `docs/reporting.md` for a small usage example.
+
+## Local-Only V1 Boundary
+
+V1 is local-first:
+
+- SQLite is the persistence layer.
+- Runner execution happens on the local machine in isolated workspaces.
+- Result artifacts are stored on the filesystem.
+- The dashboard and API are single-user local tools protected by local password auth.
+
+Cloudflare remains a future portability target only. The repo keeps UI, API/control plane, DB repositories, runner adapters, gate/verifier logic, artifact storage, and report exports separated so a future edge/control-plane split does not require changing the v1 local contract.
