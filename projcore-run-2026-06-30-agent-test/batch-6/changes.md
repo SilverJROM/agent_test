@@ -30,7 +30,7 @@ B6 closes the local-first v1 operational path: report generation was a placehold
 
 ## Commits
 
-- `e547438` [batch-6] Add reports, diagnostics, docs, and local smoke | scenarios: TS-B6-001, TS-B6-002, TS-B6-003, TS-B6-004, TS-B6-005
+- `d37ac72` [batch-6] Add reports, diagnostics, docs, and local smoke | scenarios: TS-B6-001, TS-B6-002, TS-B6-003, TS-B6-004, TS-B6-005
 
 ## Standing Rules (if discovered)
 
