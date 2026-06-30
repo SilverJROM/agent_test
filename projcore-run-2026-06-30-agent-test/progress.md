@@ -155,3 +155,4 @@ batch-5c dispatched_at: 2026-06-30T03:41:38Z estimate_min: 25 bucket: SHORT — 
 [overmind] 2026-06-30T03:41:41+00:00 sync OK current='Add roster/history filters and latest pass/fail summaries' tasks=11
 [overmind] 2026-06-30T03:41:41+00:00 sync OK current='Add roster/history filters and latest pass/fail summaries' tasks=11
 [projcore PASS] batch-5c 2026-06-30T03:46:16Z — Opus validated roster/history filters and latest summaries: web 13/13, full build/test/doctor PASS, screenshots acceptable, R3/R8/R9 evidence updated.
+[overmind] 2026-06-30T03:47:23+00:00 sync OK current='Add reports, doctor scripts, documentation, and end-to-end smoke validation' tasks=11
