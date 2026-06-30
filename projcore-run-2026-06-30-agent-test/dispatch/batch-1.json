@@ -1,0 +1,22 @@
+{
+  "schema_version": 4,
+  "dispatch_status": "ready",
+  "batch_id": "batch-1",
+  "role": "validator",
+  "run_dir": "/home/agjrom/websites/agent_test/projcore-run-2026-06-30-agent-test",
+  "session": "01_validator_codex55_agent_test",
+  "brief": "/home/agjrom/websites/agent_test/projcore-run-2026-06-30-agent-test/prompts/batch-1-validator-rerun.md",
+  "prebaked_brief": "/home/agjrom/websites/agent_test/projcore-run-2026-06-30-agent-test/dispatch/batch-1.validator.brief.md",
+  "callbacks_file": "/home/agjrom/websites/agent_test/projcore-run-2026-06-30-agent-test/callbacks.md",
+  "dispatched_at": "2026-06-30T00:31:39Z",
+  "estimate_min": 10,
+  "bucket": "SHORT",
+  "wakeup_delay_sec": 1200,
+  "wakeup_marker_path": "/home/agjrom/websites/agent_test/projcore-run-2026-06-30-agent-test/dispatch/batch-1.wakeup-required",
+  "watcher_pid": 374902,
+  "watcher_pid_file": "/home/agjrom/websites/agent_test/projcore-run-2026-06-30-agent-test/dispatch/batch-1.watcher-validator.pid",
+  "watcher_log": "/home/agjrom/websites/agent_test/projcore-run-2026-06-30-agent-test/dispatch/watcher-batch-1-validator.log",
+  "dispatch_marker": "DISPATCH-batch-1-validator-374793-1782779499",
+  "wakeup_acked_at": "2026-06-30T00:31:49Z",
+  "wakeup_acked_by": "projcore"
+}

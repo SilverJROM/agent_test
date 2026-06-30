@@ -1,0 +1,23 @@
+{
+  "name": "agent_test",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-first agent_test platform scaffold (v1).",
+  "scripts": {
+    "install": "bash ./scripts/install.sh",
+    "dev": "corepack pnpm --parallel --filter @agent-test/web --filter @agent-test/api run dev",
+    "build": "corepack pnpm -r --if-present run build",
+    "test": "corepack pnpm -r --if-present run test",
+    "start": "bash ./scripts/start.sh",
+    "doctor": "bash ./scripts/doctor.sh"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3",
+    "@types/node": "^22.0.0"
+  },
+  "engines": {
+    "node": ">=18.18.0",
+    "pnpm": ">=8.0.0"
+  },
+  "packageManager": "pnpm@9.15.4"
+}

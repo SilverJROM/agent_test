@@ -1,0 +1,38 @@
+[overmind] 2026-06-30T00:17:04+00:00 register REJECTED no-project-for-run-dir app_path_guess=/home/agjrom/websites/agent_test run=/home/agjrom/websites/agent_test/projcore-run-2026-06-30-agent-test
+
+- 2026-06-30T00:17:04Z OVM register attempted and rejected: no-project-for-run-dir for /home/agjrom/websites/agent_test. Continuing because OVM helper marks calls best-effort; project mapping must be created in Overmind dashboard before registration can succeed.
+batch-1 dispatched_at: 2026-06-30T00:31:39Z estimate_min: 10 bucket: SHORT — Revalidate B1 foundation corrections
+[overmind] 2026-06-30T00:20:59+00:00 sync FAIL (best-effort, continuing): r":"Workflow not found","code":"workflow-not-found","message":"Workflow not found.","hint":"Use the workflow_id returned by /register, the canonical run_dir, or re-register before updating tasks."}404
+[overmind] 2026-06-30T00:20:59+00:00 sync FAIL (best-effort, continuing): r":"Workflow not found","code":"workflow-not-found","message":"Workflow not found.","hint":"Use the workflow_id returned by /register, the canonical run_dir, or re-register before updating tasks."}404
+[overmind] 2026-06-30T00:20:59+00:00 sync FAIL (best-effort, continuing): r":"Workflow not found","code":"workflow-not-found","message":"Workflow not found.","hint":"Use the workflow_id returned by /register, the canonical run_dir, or re-register before updating tasks."}404
+[overmind] 2026-06-30T00:23:34+00:00 sync FAIL (best-effort, continuing): r":"Workflow not found","code":"workflow-not-found","message":"Workflow not found.","hint":"Use the workflow_id returned by /register, the canonical run_dir, or re-register before updating tasks."}404
+[overmind] 2026-06-30T00:23:34+00:00 sync FAIL (best-effort, continuing): r":"Workflow not found","code":"workflow-not-found","message":"Workflow not found.","hint":"Use the workflow_id returned by /register, the canonical run_dir, or re-register before updating tasks."}404
+[overmind] 2026-06-30T00:23:34+00:00 sync FAIL (best-effort, continuing): r":"Workflow not found","code":"workflow-not-found","message":"Workflow not found.","hint":"Use the workflow_id returned by /register, the canonical run_dir, or re-register before updating tasks."}404
+[overmind] 2026-06-30T00:26:07+00:00 sync FAIL (best-effort, continuing): r":"Workflow not found","code":"workflow-not-found","message":"Workflow not found.","hint":"Use the workflow_id returned by /register, the canonical run_dir, or re-register before updating tasks."}404
+[overmind] 2026-06-30T00:26:07+00:00 sync FAIL (best-effort, continuing): r":"Workflow not found","code":"workflow-not-found","message":"Workflow not found.","hint":"Use the workflow_id returned by /register, the canonical run_dir, or re-register before updating tasks."}404
+[overmind] 2026-06-30T00:26:07+00:00 sync FAIL (best-effort, continuing): r":"Workflow not found","code":"workflow-not-found","message":"Workflow not found.","hint":"Use the workflow_id returned by /register, the canonical run_dir, or re-register before updating tasks."}404
+[overmind] 2026-06-30T00:27:35+00:00 sync FAIL (best-effort, continuing): r":"Workflow not found","code":"workflow-not-found","message":"Workflow not found.","hint":"Use the workflow_id returned by /register, the canonical run_dir, or re-register before updating tasks."}404
+[overmind] 2026-06-30T00:27:35+00:00 sync FAIL (best-effort, continuing): r":"Workflow not found","code":"workflow-not-found","message":"Workflow not found.","hint":"Use the workflow_id returned by /register, the canonical run_dir, or re-register before updating tasks."}404
+[overmind] 2026-06-30T00:27:35+00:00 sync FAIL (best-effort, continuing): r":"Workflow not found","code":"workflow-not-found","message":"Workflow not found.","hint":"Use the workflow_id returned by /register, the canonical run_dir, or re-register before updating tasks."}404
+[overmind] 2026-06-30T00:30:21+00:00 sync FAIL (best-effort, continuing): r":"Workflow not found","code":"workflow-not-found","message":"Workflow not found.","hint":"Use the workflow_id returned by /register, the canonical run_dir, or re-register before updating tasks."}404
+[overmind] 2026-06-30T00:30:21+00:00 sync FAIL (best-effort, continuing): r":"Workflow not found","code":"workflow-not-found","message":"Workflow not found.","hint":"Use the workflow_id returned by /register, the canonical run_dir, or re-register before updating tasks."}404
+[overmind] 2026-06-30T00:30:21+00:00 sync FAIL (best-effort, continuing): r":"Workflow not found","code":"workflow-not-found","message":"Workflow not found.","hint":"Use the workflow_id returned by /register, the canonical run_dir, or re-register before updating tasks."}404
+[overmind] 2026-06-30T00:31:43+00:00 sync FAIL (best-effort, continuing): r":"Workflow not found","code":"workflow-not-found","message":"Workflow not found.","hint":"Use the workflow_id returned by /register, the canonical run_dir, or re-register before updating tasks."}404
+
+## B1 Validation Summary
+
+- B1 status: VERIFIED after three correction loops.
+- Final validator callback: `REPRO-CLEARED-ON-LOCAL`.
+- Evidence: `projcore-run-2026-06-30-agent-test/batch-1/independent-validation.md`.
+- Initial failure: missing `@types/node` with `types: ["node"]`.
+- Correction 1: added `@types/node`.
+- Correction 2: made install/doctor/start Corepack-aware because this machine exposes pnpm as `corepack pnpm`.
+- Correction 3: made package-level test scripts Corepack-safe.
+- Final checks: `corepack pnpm run build` PASS, `corepack pnpm run test` PASS, `bash scripts/doctor.sh` PASS.
+- OVM status: registration rejected with `no-project-for-run-dir`; further sync calls return workflow-not-found until the project is created in Overmind.
+
+## Current Batch
+
+- B2 status: processing.
+[overmind] 2026-06-30T00:31:43+00:00 sync FAIL (best-effort, continuing): r":"Workflow not found","code":"workflow-not-found","message":"Workflow not found.","hint":"Use the workflow_id returned by /register, the canonical run_dir, or re-register before updating tasks."}404
+[overmind] 2026-06-30T00:31:43+00:00 sync FAIL (best-effort, continuing): r":"Workflow not found","code":"workflow-not-found","message":"Workflow not found.","hint":"Use the workflow_id returned by /register, the canonical run_dir, or re-register before updating tasks."}404
