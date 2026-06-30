@@ -33,6 +33,17 @@ batch-1 dispatched_at: 2026-06-30T00:31:39Z estimate_min: 10 bucket: SHORT — R
 
 ## Current Batch
 
-- B2 status: processing.
+- B2 status: VERIFIED.
+- B2 validator: Opus independent validator emitted `REPRO-CLEARED-ON-LOCAL`.
+- B2 evidence: `corepack pnpm run build` PASS, `corepack pnpm run test` PASS, `bash scripts/doctor.sh` PASS.
+- B2 extra probes: fresh SQLite connection persistence PASS; auth fail-closed/HMAC tamper PASS; repository/shell boundary PASS.
+- B3 status: processing.
 [overmind] 2026-06-30T00:31:43+00:00 sync FAIL (best-effort, continuing): r":"Workflow not found","code":"workflow-not-found","message":"Workflow not found.","hint":"Use the workflow_id returned by /register, the canonical run_dir, or re-register before updating tasks."}404
 [overmind] 2026-06-30T00:31:43+00:00 sync FAIL (best-effort, continuing): r":"Workflow not found","code":"workflow-not-found","message":"Workflow not found.","hint":"Use the workflow_id returned by /register, the canonical run_dir, or re-register before updating tasks."}404
+batch-2 dispatched_at: 2026-06-30T00:50:38Z estimate_min: 30 bucket: MEDIUM — Validate backend API auth SQLite metadata slice
+[overmind] 2026-06-30T00:38:09+00:00 sync FAIL (best-effort, continuing): r":"Workflow not found","code":"workflow-not-found","message":"Workflow not found.","hint":"Use the workflow_id returned by /register, the canonical run_dir, or re-register before updating tasks."}404
+[overmind] 2026-06-30T00:38:09+00:00 sync FAIL (best-effort, continuing): r":"Workflow not found","code":"workflow-not-found","message":"Workflow not found.","hint":"Use the workflow_id returned by /register, the canonical run_dir, or re-register before updating tasks."}404
+[overmind] 2026-06-30T00:38:09+00:00 sync FAIL (best-effort, continuing): r":"Workflow not found","code":"workflow-not-found","message":"Workflow not found.","hint":"Use the workflow_id returned by /register, the canonical run_dir, or re-register before updating tasks."}404
+[overmind] 2026-06-30T00:50:41+00:00 sync FAIL (best-effort, continuing): r":"Workflow not found","code":"workflow-not-found","message":"Workflow not found.","hint":"Use the workflow_id returned by /register, the canonical run_dir, or re-register before updating tasks."}404
+[overmind] 2026-06-30T00:50:41+00:00 sync FAIL (best-effort, continuing): r":"Workflow not found","code":"workflow-not-found","message":"Workflow not found.","hint":"Use the workflow_id returned by /register, the canonical run_dir, or re-register before updating tasks."}404
+[overmind] 2026-06-30T00:50:41+00:00 sync FAIL (best-effort, continuing): r":"Workflow not found","code":"workflow-not-found","message":"Workflow not found.","hint":"Use the workflow_id returned by /register, the canonical run_dir, or re-register before updating tasks."}404

@@ -8,6 +8,9 @@
     "build": "tsc -p tsconfig.json",
     "test": "corepack pnpm run build"
   },
+  "dependencies": {
+    "zod": "^4.4.3"
+  },
   "devDependencies": {
     "typescript": "^5.6.3"
   }

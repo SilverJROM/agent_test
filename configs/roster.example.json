@@ -1,0 +1,48 @@
+{
+  "runners": [
+    {
+      "id": "generic-cli",
+      "displayName": "Generic CLI",
+      "kind": "generic-cli",
+      "command": "agent",
+      "mode": "headless",
+      "tags": ["local", "cli"],
+      "env": {},
+      "active": true
+    },
+    {
+      "id": "kloo",
+      "displayName": "Kloo",
+      "kind": "kloo",
+      "command": "kloo",
+      "mode": "tmux",
+      "tags": ["local", "subscription"],
+      "env": {},
+      "active": true
+    }
+  ],
+  "models": [
+    {
+      "id": "codex55",
+      "displayName": "Codex 5.5",
+      "provider": "openai",
+      "modelAlias": "gpt-5.5",
+      "runnerId": "generic-cli",
+      "contextWindow": 200000,
+      "costTier": "high",
+      "tags": ["frontier"],
+      "capabilities": ["code", "review"],
+      "active": true
+    }
+  ],
+  "gates": [
+    {
+      "id": "gate-0-smoke",
+      "displayName": "Gate 0 Smoke",
+      "description": "Cheap deterministic metadata entry for initial smoke validation.",
+      "difficulty": "smoke",
+      "tags": ["cheap", "deterministic"],
+      "active": true
+    }
+  ]
+}

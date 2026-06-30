@@ -9,6 +9,7 @@
     "skipLibCheck": true,
     "resolveJsonModule": true,
     "allowSyntheticDefaultImports": true,
+    "declaration": true,
     "baseUrl": ".",
     "types": ["node"],
     "noEmitOnError": true

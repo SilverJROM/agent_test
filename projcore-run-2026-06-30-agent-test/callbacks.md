@@ -25,3 +25,12 @@
 [projcore DISPATCH] validator batch-1 DISPATCH-batch-1-validator-374793-1782779499
 [projcore callback] validator batch-1 STATUS: WORKING — Validator starting B1 re-validation for DISPATCH-batch-1-validator-374793-1782779499
 [projcore callback] validator batch-1 STATUS: REPRO-CLEARED-ON-LOCAL — B1 revalidation passed: corepack pnpm build/test and doctor pass; package tests avoid bare pnpm; no B1 scope creep found
+[projcore DISPATCH] implementer batch-2 DISPATCH-batch-2-implementer-379275-1782779885
+[projcore callback] implementer batch-2 STATUS: WORKING — Read brief; gathering referenced plan and policy before proposal
+[projcore callback] implementer batch-2 STATUS: PROPOSED — Thin Express API, core contracts, SQLite repositories/migrations, local cookie auth, temp-file tests
+[projcore callback] implementer batch-2 STATUS: WORKING — Plan approved; starting backend core implementation
+[projcore callback] implementer batch-2 STATUS: DONE — Backend metadata API, auth, SQLite repositories, tests, and artifacts complete; required commands pass
+[projcore DISPATCH] validator batch-2 DISPATCH-batch-2-validator-396682-1782780638
+[projcore callback] validator batch-2 STATUS: WORKING — Starting independent B2 validation: schema/auth/repository/API against R3,R8,R11,R12
+[projcore callback] validator batch-2 STATUS: REPRO-CLEARED-ON-LOCAL — B2 PASS: build+test(db 2/2,api 3/3)+doctor green; persist-across-fresh-connection + auth fail-closed/HMAC-tamper + repo-boundary probes pass; R3/R8/R11/R12 met; deferral clean; no creep
+[projcore ACK] validator batch-2 RECEIVED REPRO-CLEARED-ON-LOCAL 2026-06-30T00:54:47Z
