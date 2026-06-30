@@ -4,3 +4,6 @@ dist/
 coverage/
 *.log
 .env
+.angular/
+apps/web/.angular/
+apps/api/data/
