@@ -88,3 +88,14 @@
 [projcore callback] validator batch-4a STATUS: WORKING — Starting independent B4a validation
 [projcore callback] validator batch-4a STATUS: REPRO-CLEARED-ON-LOCAL — B4a runner adapters PASS: 6/6 runner + workspace build/test/doctor green; no-shell spawn verified; probes (cmd-not-found, truncation, tmux sanitize) pass; scope packages/runner + B4a artifacts
 [projcore ACK] validator batch-4a RECEIVED REPRO-CLEARED-ON-LOCAL 2026-06-30T02:00:13Z
+[projcore DISPATCH] implementer batch-4b DISPATCH-batch-4b-implementer-501015-1782784970
+[projcore callback] implementer batch-4b STATUS: WORKING — Reading batch-4b brief and gathering context
+[projcore callback] implementer batch-4b STATUS: PROPOSED — Planned API-run orchestration service
+[projcore APPROVED-PLAN] implementer batch-4b 2026-06-30T02:04:00Z — Plan approved. Keep B4b to API-local orchestration service, generic-CLI deterministic tests, persisted attempts, existing status enums if possible, and artifacts only. Ignore any stray interactive prompt text not from this approval.
+[projcore callback] implementer batch-4b STATUS: WORKING — Implementing approved API run orchestration
+[projcore callback] implementer batch-4b STATUS: DONE — Implemented persisted API run execution lifecycle
+[projcore ACK] implementer batch-4b RECEIVED DONE 2026-06-30T02:09:23Z
+[projcore DISPATCH] validator batch-4b DISPATCH-batch-4b-validator-509343-1782785434
+[projcore callback] validator batch-4b STATUS: WORKING — Starting independent B4b run-lifecycle validation
+[projcore callback] validator batch-4b STATUS: REPRO-CLEARED-ON-LOCAL — B4b PASS: api/full tests green; direct executeRun probe confirms auth, persistence, maxAttempts cap, workspace cleanup, no real model calls
+[projcore ACK] validator batch-4b RECEIVED REPRO-CLEARED-ON-LOCAL 2026-06-30T02:13:14Z

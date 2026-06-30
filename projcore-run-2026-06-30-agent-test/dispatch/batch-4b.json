@@ -1,0 +1,22 @@
+{
+  "schema_version": 4,
+  "dispatch_status": "ready",
+  "batch_id": "batch-4b",
+  "role": "validator",
+  "run_dir": "/home/agjrom/websites/agent_test/projcore-run-2026-06-30-agent-test",
+  "session": "01_validator_opus_agent_test",
+  "brief": "/home/agjrom/websites/agent_test/projcore-run-2026-06-30-agent-test/prompts/batch-4b-validator.md",
+  "prebaked_brief": "/home/agjrom/websites/agent_test/projcore-run-2026-06-30-agent-test/dispatch/batch-4b.validator.brief.md",
+  "callbacks_file": "/home/agjrom/websites/agent_test/projcore-run-2026-06-30-agent-test/callbacks.md",
+  "dispatched_at": "2026-06-30T02:10:34Z",
+  "estimate_min": 20,
+  "bucket": "SHORT",
+  "wakeup_delay_sec": 2400,
+  "wakeup_marker_path": "/home/agjrom/websites/agent_test/projcore-run-2026-06-30-agent-test/dispatch/batch-4b.wakeup-required",
+  "watcher_pid": 509460,
+  "watcher_pid_file": "/home/agjrom/websites/agent_test/projcore-run-2026-06-30-agent-test/dispatch/batch-4b.watcher-validator.pid",
+  "watcher_log": "/home/agjrom/websites/agent_test/projcore-run-2026-06-30-agent-test/dispatch/watcher-batch-4b-validator.log",
+  "dispatch_marker": "DISPATCH-batch-4b-validator-509343-1782785434",
+  "wakeup_acked_at": "2026-06-30T02:10:45Z",
+  "wakeup_acked_by": "projcore"
+}

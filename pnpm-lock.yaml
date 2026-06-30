@@ -23,6 +23,12 @@ importers:
       '@agent-test/db':
         specifier: workspace:*
         version: link:../../packages/db
+      '@agent-test/gates':
+        specifier: workspace:*
+        version: link:../../packages/gates
+      '@agent-test/runner':
+        specifier: workspace:*
+        version: link:../../packages/runner
       cookie-parser:
         specifier: ^1.4.7
         version: 1.4.7

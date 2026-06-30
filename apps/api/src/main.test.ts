@@ -20,6 +20,30 @@ const testApp = async () => {
   return request.agent(app);
 };
 
+const executionTestApp = async () => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), "agent-test-api-exec-"));
+  const repositories = await createSqliteRepositories(dbConfig(path.join(directory, "api.sqlite")));
+  const workspaceRoot = path.join(directory, "workspaces");
+  const artifactRoot = path.join(directory, "artifacts");
+  const app = createApiApp({
+    repositories,
+    auth: {
+      password: "local-password",
+      secret: "12345678901234567890123456789012"
+    },
+    execution: {
+      workspaceRoot,
+      artifactRoot
+    }
+  });
+  return {
+    agent: request.agent(app),
+    repositories,
+    workspaceRoot,
+    artifactRoot
+  };
+};
+
 test("health and auth status are public while metadata routes require auth", async () => {
   const agent = await testApp();
 
@@ -30,6 +54,7 @@ test("health and auth status are public while metadata routes require auth", asy
     assert.equal(body.authenticated, false);
   });
   await agent.get("/api/runners").expect(401);
+  await agent.post("/api/runs/execute").send({ modelId: "model", gateId: "gate" }).expect(401);
 });
 
 test("login issues a session cookie and logout clears authenticated access", async () => {
@@ -114,4 +139,134 @@ test("authenticated metadata routes create, update, filter, and list records", a
       ["attempt-1"]
     );
   });
+});
+
+test("authenticated run execution launches deterministic generic CLI and persists passed attempt history", async () => {
+  const { agent, repositories, workspaceRoot } = await executionTestApp();
+  await agent.post("/api/auth/login").send({ password: "local-password" }).expect(200);
+
+  await repositories.runners.create({
+    id: "generic",
+    displayName: "Generic CLI",
+    kind: "generic-cli",
+    command: process.execPath
+  });
+  await repositories.models.create({
+    id: "model-1",
+    displayName: "Model 1",
+    provider: "local",
+    modelAlias: "fake-model",
+    runnerId: "generic",
+    costTier: "free"
+  });
+  await repositories.gates.create({
+    id: "gate-1-structured-fix",
+    displayName: "Gate 1",
+    difficulty: "structured"
+  });
+
+  const script = [
+    "const fs = require('node:fs');",
+    "const path = require('node:path');",
+    "const [workspace, promptFile, modelAlias, gateId, attemptNumber] = process.argv.slice(1);",
+    "const prompt = fs.readFileSync(promptFile, 'utf8').trim();",
+    "fs.writeFileSync(path.join(workspace, 'README.md'), JSON.stringify({ prompt, modelAlias, gateId, attemptNumber }), 'utf8');",
+    "console.log('runner-ok:' + prompt + ':' + modelAlias + ':' + gateId + ':' + attemptNumber + ':' + 'x'.repeat(120));"
+  ].join("");
+
+  await agent
+    .post("/api/runs/execute")
+    .send({
+      runId: "run-api-1",
+      modelId: "model-1",
+      gateId: "gate-1-structured-fix",
+      settings: {
+        maxAttempts: 2,
+        maxLogBytes: 80,
+        runnerSettings: {
+          args: ["-e", script, "{{workspace}}", "{{promptFile}}", "{{modelAlias}}", "{{gateId}}", "{{attemptNumber}}"]
+        }
+      }
+    })
+    .expect(201)
+    .expect(({ body }) => {
+      assert.equal(body.run.id, "run-api-1");
+      assert.equal(body.run.status, "passed");
+      assert.equal(body.run.runnerId, "generic");
+      assert.equal(body.run.modelId, "model-1");
+      assert.equal(body.run.gateId, "gate-1-structured-fix");
+      assert.equal(typeof body.run.startedAt, "string");
+      assert.equal(typeof body.run.completedAt, "string");
+      assert.equal(body.attempts.length, 1);
+      assert.equal(body.attempts[0].status, "passed");
+      assert.equal(body.attempts[0].attemptNumber, 1);
+      assert.equal(body.attempts[0].exitCode, 0);
+      assert.deepEqual(body.attempts[0].changedFiles, ["README.md"]);
+      assert.deepEqual(body.attempts[0].protectedEdits, []);
+      assert.deepEqual(body.attempts[0].outsideAllowedEdits, []);
+      assert.match(body.attempts[0].command, /fake-model/);
+      assert.ok(body.attempts[0].durationMs >= 0);
+      assert.ok(body.attempts[0].logExcerpt.length <= 80);
+      assert.equal(JSON.parse(body.attempts[0].verifierResult).passed, true);
+      assert.equal(fs.existsSync(path.join(body.attempts[0].artifactPath, "prompt.md")), true);
+    });
+
+  const persistedRun = await repositories.runs.get("run-api-1");
+  const persistedAttempts = await repositories.attempts.listByRun("run-api-1");
+
+  assert.equal(persistedRun?.status, "passed");
+  assert.equal(persistedAttempts.length, 1);
+  assert.equal(persistedAttempts[0]?.status, "passed");
+  assert.equal(fs.existsSync(path.join(workspaceRoot, "run-api-1-attempt-1")), false);
+});
+
+test("run execution retries failures only up to the gate manifest maxAttempts", async () => {
+  const { agent, repositories } = await executionTestApp();
+  await agent.post("/api/auth/login").send({ password: "local-password" }).expect(200);
+
+  await repositories.runners.create({
+    id: "generic-fail",
+    displayName: "Generic CLI Failure",
+    kind: "generic-cli",
+    command: process.execPath
+  });
+  await repositories.models.create({
+    id: "model-fail",
+    displayName: "Model Failure",
+    provider: "local",
+    modelAlias: "fake-fail",
+    runnerId: "generic-fail",
+    costTier: "free"
+  });
+  await repositories.gates.create({
+    id: "gate-1-structured-fix",
+    displayName: "Gate 1",
+    difficulty: "structured"
+  });
+
+  await agent
+    .post("/api/runs/execute")
+    .send({
+      runId: "run-api-fail",
+      modelId: "model-fail",
+      gateId: "gate-1-structured-fix",
+      settings: {
+        maxAttempts: 5,
+        runnerSettings: {
+          args: ["-e", "console.error('runner-failed'); process.exit(2);"]
+        }
+      }
+    })
+    .expect(201)
+    .expect(({ body }) => {
+      assert.equal(body.run.status, "failed");
+      assert.equal(body.attempts.length, 2);
+      assert.deepEqual(
+        body.attempts.map((attempt: { attemptNumber: number }) => attempt.attemptNumber),
+        [1, 2]
+      );
+      assert.equal(body.attempts.every((attempt: { status: string }) => attempt.status === "failed"), true);
+      assert.equal(body.attempts.every((attempt: { exitCode: number }) => attempt.exitCode === 2), true);
+      assert.match(body.attempts[0].error, /runner-exit-2/);
+    });
 });

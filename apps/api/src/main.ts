@@ -20,6 +20,7 @@ import {
   updateRunSchema
 } from "@agent-test/core";
 import { createSqliteRepositories, dbConfig, importRosterFromFile } from "@agent-test/db";
+import { executeRun, type RunExecutionOptions } from "./run-execution";
 
 type RepositoryServices = AgentTestRepositories & ConfigImportService;
 
@@ -33,6 +34,7 @@ export interface AuthConfig {
 export interface ApiAppOptions {
   repositories: RepositoryServices;
   auth: AuthConfig;
+  execution?: Omit<RunExecutionOptions, "repositories">;
 }
 
 interface SessionPayload {
@@ -42,6 +44,12 @@ interface SessionPayload {
 const defaultCookieName = "agent_test_session";
 const defaultTtlSeconds = 60 * 60 * 8;
 const jsonBody = express.json({ limit: "256kb" });
+const executeRunSchema = z.object({
+  runId: z.string().trim().min(1).max(120).regex(/^[a-zA-Z0-9][a-zA-Z0-9._:-]*$/).optional(),
+  modelId: z.string().trim().min(1),
+  gateId: z.string().trim().min(1),
+  settings: z.record(z.string(), z.unknown()).optional()
+});
 
 export const createApiApp = (options: ApiAppOptions): express.Express => {
   const app = express();
@@ -115,6 +123,13 @@ export const createApiApp = (options: ApiAppOptions): express.Express => {
   app.get("/api/runs", asyncHandler(async (request, response) => {
     response.json({ runs: await options.repositories.runs.list(toListFilters(request.query)) });
   }));
+  app.post("/api/runs/execute", validateBody(executeRunSchema), asyncHandler(async (request, response) => {
+    const result = await executeRun(request.body, {
+      repositories: options.repositories,
+      ...options.execution
+    });
+    response.status(201).json(result);
+  }));
   app.post("/api/runs", validateBody(createRunSchema), asyncHandler(async (request, response) => {
     response.status(201).json({ run: await options.repositories.runs.create(request.body) });
   }));
@@ -161,6 +176,10 @@ export const startApiServer = async (env = loadApiEnv()): Promise<void> => {
       secret: env.AGENT_TEST_AUTH_SECRET,
       cookieName: env.AGENT_TEST_AUTH_COOKIE_NAME,
       ttlSeconds: env.AGENT_TEST_AUTH_TTL_SECONDS
+    },
+    execution: {
+      workspaceRoot: path.join(env.AGENT_TEST_DATA_DIR, "workspaces"),
+      artifactRoot: path.join(env.AGENT_TEST_DATA_DIR, "results")
     }
   });
 

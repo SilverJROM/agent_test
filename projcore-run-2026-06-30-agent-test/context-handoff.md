@@ -21,7 +21,8 @@ Accepted batches:
 - B3b: isolated workspace/verifier execution, path safety, snapshots, cleanup, and no-shell command execution verified.
 - B3c: Cards Gate 5/6 cleanroom fixtures verified after one correction loop. Final validation proves incomplete seeds fail deterministically and known-good temp-copy solutions pass 4/4 for Lucky9 core, Pusoy Dos rules, Lucky9 table, and Pusoy Dos table.
 - B4a: runner adapter package verified. Generic CLI executes structured argv in workspace; Kloo adapter builds headless commands and tmux launch metadata; process mode uses no-shell spawn; result shape is ready for B4b persistence.
+- B4b: persisted run execution lifecycle verified. Authenticated `POST /api/runs/execute` resolves model/runner/gate metadata, executes deterministic generic CLI attempts in isolated gate workspaces, persists run/attempt history, writes prompt artifacts, enforces manifest `maxAttempts`, cleans workspaces, and never calls real Kloo/model/network in tests.
 
 Next batch:
 
-- B4b: add persisted run execution lifecycle and attempt tracking. Build on `packages/gates` primitives from B3b/B3c and `packages/runner` adapters from B4a.
+- B5: build Angular dashboard/configuration/launcher/results/filters on top of the verified metadata and execution APIs.
