@@ -1,0 +1,32 @@
+{
+  "id": "gate-1-structured-fix",
+  "name": "Gate 1 Structured Fix",
+  "description": "Small deterministic prompt requiring a strict, machine-parseable JSON patch report.",
+  "difficulty": "structured",
+  "tags": ["cheap", "deterministic", "structured"],
+  "tasks": [
+    {
+      "id": "task-structured",
+      "prompt": "Reply with strict JSON: {\"status\":\"ok\",\"edits\":[]}."
+    },
+    {
+      "id": "task-short",
+      "note": "Second deterministic gate with the same bounded format requirement.",
+      "prompt": "Reply with exact JSON: {\"result\":\"stable\"}."
+    }
+  ],
+  "allowedPaths": ["README.md", "LICENSE"],
+  "protectedPaths": ["packages/gates/fixtures"],
+  "verifierCommands": [
+    {
+      "command": "node",
+      "args": ["-e", "console.log('verifier-ok')"],
+      "timeoutMs": 1000
+    }
+  ],
+  "maxAttempts": 2,
+  "cleanupBehavior": "on-success",
+  "defaultRunPolicy": {
+    "stopOnFailure": true
+  }
+}

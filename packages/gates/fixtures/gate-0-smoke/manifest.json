@@ -1,0 +1,26 @@
+{
+  "id": "gate-0-smoke",
+  "name": "Gate 0 Smoke",
+  "description": "Tiny deterministic smoke validation that checks a model can follow a fixed minimal output contract.",
+  "difficulty": "smoke",
+  "tags": ["cheap", "smoke", "deterministic"],
+  "tasks": [
+    {
+      "id": "task-echo",
+      "prompt": "Respond with exactly the text: READY-OK"
+    }
+  ],
+  "allowedPaths": ["README.md"],
+  "protectedPaths": ["packages/gates/fixtures"],
+  "verifierCommands": [
+    {
+      "command": "node",
+      "args": ["-e", "console.log('verifier-ok')"]
+    }
+  ],
+  "maxAttempts": 1,
+  "cleanupBehavior": "always",
+  "defaultRunPolicy": {
+    "stopOnFailure": true
+  }
+}

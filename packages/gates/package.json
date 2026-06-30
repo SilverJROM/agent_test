@@ -5,8 +5,8 @@
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "scripts": {
-    "build": "tsc -p tsconfig.json",
-    "test": "corepack pnpm run build"
+    "build": "tsc -p tsconfig.json && mkdir -p dist/fixtures && cp -R fixtures/. dist/fixtures/",
+    "test": "corepack pnpm run build && node --test dist/index.test.js"
   },
   "devDependencies": {
     "typescript": "^5.6.3"
