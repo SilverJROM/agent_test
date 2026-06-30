@@ -13,11 +13,14 @@ import {
   filteredModels,
   filteredRecentRuns,
   filteredRuns,
+  formatByteLength,
   formatDuration,
   latestRunSummary,
   launcherDisabledReason,
   launcherValidationMessage,
   recentRuns,
+  reportFormatLabel,
+  reportFormatOptions,
   statusClass,
   syncLauncherSelection,
   verifierSummary
@@ -87,6 +90,18 @@ test("formats status and duration display helpers", () => {
   assert.equal(formatDuration(undefined), "-");
   assert.equal(formatDuration(550), "550 ms");
   assert.equal(formatDuration(1250), "1.3 s");
+});
+
+test("formats report export labels and sizes", () => {
+  assert.deepEqual(reportFormatOptions, [
+    { value: "markdown", label: "Markdown" },
+    { value: "csv", label: "CSV" },
+    { value: "json", label: "JSON" }
+  ]);
+  assert.equal(reportFormatLabel("markdown"), "Markdown");
+  assert.equal(formatByteLength(undefined), "-");
+  assert.equal(formatByteLength(512), "512 B");
+  assert.equal(formatByteLength(1536), "1.5 KB");
 });
 
 test("selects active model and gate defaults for the launcher", () => {

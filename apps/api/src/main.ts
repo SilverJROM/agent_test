@@ -20,6 +20,7 @@ import {
   updateRunSchema
 } from "@agent-test/core";
 import { createSqliteRepositories, dbConfig, importRosterFromFile } from "@agent-test/db";
+import { exportReportCsv, exportReportJson, exportReportMarkdown, type ReportInput } from "@agent-test/report";
 import { executeRun, type RunExecutionOptions } from "./run-execution";
 
 type RepositoryServices = AgentTestRepositories & ConfigImportService;
@@ -44,6 +45,9 @@ interface SessionPayload {
 const defaultCookieName = "agent_test_session";
 const defaultTtlSeconds = 60 * 60 * 8;
 const jsonBody = express.json({ limit: "256kb" });
+const reportFormats = ["markdown", "csv", "json"] as const;
+const reportFormatSchema = z.enum(reportFormats);
+type ReportFormat = z.infer<typeof reportFormatSchema>;
 const executeRunSchema = z.object({
   runId: z.string().trim().min(1).max(120).regex(/^[a-zA-Z0-9][a-zA-Z0-9._:-]*$/).optional(),
   modelId: z.string().trim().min(1),
@@ -89,6 +93,34 @@ export const createApiApp = (options: ApiAppOptions): express.Express => {
   });
 
   app.use("/api", requireAuth(auth));
+
+  app.get("/api/reports", asyncHandler(async (request, response) => {
+    const parsedFormat = reportFormatSchema.safeParse(parseStringQuery(request.query.format) ?? "json");
+    if (!parsedFormat.success) {
+      response.status(400).json({ error: "Unsupported report format", formats: reportFormats });
+      return;
+    }
+
+    const generatedAt = new Date().toISOString();
+    const [runs, attempts, models, gates, runners] = await Promise.all([
+      options.repositories.runs.list(),
+      options.repositories.attempts.list(),
+      options.repositories.models.list(),
+      options.repositories.gates.list(),
+      options.repositories.runners.list()
+    ]);
+    const reportInput: ReportInput = { runs, attempts, models, gates, runners, generatedAt };
+    const format = parsedFormat.data;
+    const content = exportReport(format, reportInput);
+
+    response.json({
+      format,
+      contentType: reportContentType(format),
+      generatedAt,
+      byteLength: Buffer.byteLength(content, "utf8"),
+      content
+    });
+  }));
 
   app.get("/api/runners", asyncHandler(async (request, response) => {
     response.json({ runners: await options.repositories.runners.list(toListFilters(request.query)) });
@@ -233,6 +265,28 @@ const parseBooleanQuery = (value: unknown): boolean | undefined => {
   if (value === "true") return true;
   if (value === "false") return false;
   return undefined;
+};
+
+const exportReport = (format: ReportFormat, input: ReportInput): string => {
+  switch (format) {
+    case "markdown":
+      return exportReportMarkdown(input);
+    case "csv":
+      return exportReportCsv(input);
+    case "json":
+      return exportReportJson(input);
+  }
+};
+
+const reportContentType = (format: ReportFormat): string => {
+  switch (format) {
+    case "markdown":
+      return "text/markdown; charset=utf-8";
+    case "csv":
+      return "text/csv; charset=utf-8";
+    case "json":
+      return "application/json; charset=utf-8";
+  }
 };
 
 const validateBody =

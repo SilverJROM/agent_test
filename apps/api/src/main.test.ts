@@ -141,6 +141,80 @@ test("authenticated metadata routes create, update, filter, and list records", a
   });
 });
 
+test("report export route requires auth, returns package exports, and rejects unsupported formats", async () => {
+  const agent = await testApp();
+
+  await agent.get("/api/reports?format=json").expect(401);
+  await agent.post("/api/auth/login").send({ password: "local-password" }).expect(200);
+  await agent.get("/api/reports?format=xml").expect(400).expect(({ body }) => {
+    assert.equal(body.error, "Unsupported report format");
+    assert.deepEqual(body.formats, ["markdown", "csv", "json"]);
+  });
+
+  await agent
+    .post("/api/runners")
+    .send({ id: "report-runner", displayName: "Report Runner", kind: "generic-cli", command: "agent" })
+    .expect(201);
+  await agent
+    .post("/api/models")
+    .send({
+      id: "report-model",
+      displayName: "Report Model",
+      provider: "local",
+      modelAlias: "report-model",
+      runnerId: "report-runner",
+      costTier: "free"
+    })
+    .expect(201);
+  await agent
+    .post("/api/gates")
+    .send({ id: "report-gate", displayName: "Report Gate", difficulty: "smoke" })
+    .expect(201);
+  await agent
+    .post("/api/runs")
+    .send({
+      id: "report-run",
+      modelId: "report-model",
+      runnerId: "report-runner",
+      gateId: "report-gate",
+      status: "passed",
+      settings: {},
+      durationMs: 42
+    })
+    .expect(201);
+  await agent
+    .post("/api/attempts")
+    .send({
+      id: "report-attempt",
+      runId: "report-run",
+      attemptNumber: 1,
+      status: "passed",
+      exitCode: 0,
+      changedFiles: ["README.md"],
+      protectedEdits: [],
+      outsideAllowedEdits: []
+    })
+    .expect(201);
+
+  await agent.get("/api/reports?format=markdown").expect(200).expect(({ body }) => {
+    assert.equal(body.format, "markdown");
+    assert.equal(body.contentType, "text/markdown; charset=utf-8");
+    assert.equal(typeof body.generatedAt, "string");
+    assert.equal(body.byteLength, Buffer.byteLength(body.content, "utf8"));
+    assert.match(body.content, /# agent_test Results Report/);
+    assert.match(body.content, /report-run/);
+    assert.match(body.content, /Report Model \(report-model\)/);
+  });
+
+  await agent.get("/api/reports?format=json").expect(200).expect(({ body }) => {
+    assert.equal(body.format, "json");
+    const report = JSON.parse(body.content);
+    assert.equal(report.totals.runs, 1);
+    assert.equal(report.totals.attempts, 1);
+    assert.equal(report.runs[0].id, "report-run");
+  });
+});
+
 test("authenticated run execution launches deterministic generic CLI and persists passed attempt history", async () => {
   const { agent, repositories, workspaceRoot } = await executionTestApp();
   await agent.post("/api/auth/login").send({ password: "local-password" }).expect(200);

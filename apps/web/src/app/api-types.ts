@@ -96,6 +96,16 @@ export interface ExecuteRunResponse {
   attempts: RunAttempt[];
 }
 
+export type ReportFormat = "markdown" | "csv" | "json";
+
+export interface ReportExportResponse {
+  format: ReportFormat;
+  contentType: string;
+  generatedAt: string;
+  byteLength: number;
+  content: string;
+}
+
 export interface DashboardData {
   models: ModelProfile[];
   runners: Runner[];

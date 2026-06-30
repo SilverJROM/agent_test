@@ -12,6 +12,7 @@
     "@agent-test/core": "workspace:*",
     "@agent-test/db": "workspace:*",
     "@agent-test/gates": "workspace:*",
+    "@agent-test/report": "workspace:*",
     "@agent-test/runner": "workspace:*",
     "cookie-parser": "^1.4.7",
     "express": "^5.1.0",

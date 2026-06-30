@@ -26,6 +26,9 @@ importers:
       '@agent-test/gates':
         specifier: workspace:*
         version: link:../../packages/gates
+      '@agent-test/report':
+        specifier: workspace:*
+        version: link:../../packages/report
       '@agent-test/runner':
         specifier: workspace:*
         version: link:../../packages/runner

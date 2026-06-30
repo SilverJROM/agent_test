@@ -245,6 +245,51 @@ input[type="checkbox"] {
   grid-template-columns: repeat(3, minmax(160px, 1fr));
 }
 
+.report-controls {
+  display: grid;
+  grid-template-columns: minmax(180px, 260px) auto;
+  gap: 10px;
+  align-items: end;
+  margin-bottom: 12px;
+}
+
+.report-controls label {
+  min-width: 0;
+}
+
+.report-metadata {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.report-metadata span {
+  border: 1px solid #d4dde6;
+  border-radius: 999px;
+  padding: 4px 9px;
+  background: #ffffff;
+  color: #405464;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.report-preview {
+  width: 100%;
+  max-height: 360px;
+  min-height: 180px;
+  margin: 0;
+  overflow: auto;
+  border: 1px solid #d4dde6;
+  border-radius: 8px;
+  padding: 12px;
+  background: #101820;
+  color: #edf2f6;
+  font: 0.84rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
 .filter-grid label {
   min-width: 0;
 }
@@ -430,7 +475,8 @@ tr:last-child td {
   }
 
   .roster-filter-grid,
-  .history-filter-grid {
+  .history-filter-grid,
+  .report-controls {
     grid-template-columns: 1fr;
   }
 

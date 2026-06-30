@@ -379,6 +379,33 @@
       </div>
     </section>
 
+    <section class="data-section reports-section" aria-label="Reports">
+      <div class="section-heading">
+        <h2>Reports</h2>
+        <span>{{ currentReport ? (reportFormatLabel(currentReport.format) + " · " + formatByteLength(currentReport.byteLength)) : "No export generated" }}</span>
+      </div>
+      <div class="report-controls">
+        <label>
+          <span>Format</span>
+          <select name="reportFormat" [(ngModel)]="reportFormat" [disabled]="reportLoading">
+            <option *ngFor="let option of reportFormatOptions" [value]="option.value">{{ option.label }}</option>
+          </select>
+        </label>
+        <button type="button" (click)="generateReport()" [disabled]="reportLoading">
+          {{ reportLoading ? "Generating..." : (currentReport ? "Refresh" : "Generate") }}
+        </button>
+      </div>
+      <p *ngIf="reportError" class="alert">{{ reportError }}</p>
+      <p *ngIf="reportLoading" class="muted-state">Generating report...</p>
+      <div *ngIf="currentReport as report" class="report-metadata" aria-label="Report metadata">
+        <span>{{ report.contentType }}</span>
+        <span>{{ report.generatedAt | date: "medium" }}</span>
+        <span>{{ formatByteLength(report.byteLength) }}</span>
+      </div>
+      <p *ngIf="!reportLoading && !reportError && !currentReport" class="muted-state">Choose a format and generate a report.</p>
+      <pre *ngIf="currentReport as report" class="report-preview">{{ report.content }}</pre>
+    </section>
+
     <section *ngIf="selectedRun as currentRun" class="data-section detail-section" aria-label="Run detail">
       <div class="section-heading detail-heading">
         <h2>Run detail</h2>

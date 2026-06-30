@@ -34,8 +34,8 @@ Change `AGENT_TEST_LOCAL_PASSWORD` and `AGENT_TEST_AUTH_SECRET` before sharing t
 
 ## App Structure
 
-- `apps/web` — Angular dashboard for auth, roster, launch, filters, run history, and run details.
-- `apps/api` — Express API with cookie auth, metadata CRUD, run execution, and attempt history.
+- `apps/web` — Angular dashboard for auth, roster, launch, filters, run history, reports, and run details.
+- `apps/api` — Express API with cookie auth, metadata CRUD, run execution, attempt history, and report exports.
 - `packages/core` — shared TypeScript schemas and domain types.
 - `packages/db` — SQLite migrations, repositories, and roster import.
 - `packages/gates` — gate manifests, workspace copy/classification, verifier execution, cleanup.
@@ -114,6 +114,8 @@ The smoke command does not call Kloo, OpenRouter, llama.cpp, remote models, or n
 - `createReportJson(input)`
 
 Inputs are existing core types: runs, attempts, models, gates, and runners. Exports use stable run ordering, grouped attempts, CSV escaping, status/model/runner/gate summaries, durations, token/cost fields, errors, and artifact paths.
+
+Authenticated users can generate markdown, CSV, or JSON reports from the dashboard Reports panel. The API also exposes the same package-backed export content at `/api/reports?format=markdown`, `/api/reports?format=csv`, and `/api/reports?format=json`.
 
 See `docs/reporting.md` for a small usage example.
 

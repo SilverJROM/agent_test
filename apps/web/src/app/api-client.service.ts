@@ -6,6 +6,8 @@ import type {
   ExecuteRunResponse,
   Gate,
   ModelProfile,
+  ReportExportResponse,
+  ReportFormat,
   Run,
   RunAttempt,
   Runner
@@ -60,6 +62,10 @@ export class ApiClientService {
   public async runAttempts(runId: string): Promise<RunAttempt[]> {
     const response = await this.request<{ attempts: RunAttempt[] }>(`/runs/${encodeURIComponent(runId)}/attempts`);
     return response.attempts;
+  }
+
+  public async report(format: ReportFormat): Promise<ReportExportResponse> {
+    return this.request<ReportExportResponse>(`/reports?format=${encodeURIComponent(format)}`);
   }
 
   private async request<T>(path: string, init: RequestInit = {}): Promise<T> {

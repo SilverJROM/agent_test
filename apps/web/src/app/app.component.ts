@@ -2,7 +2,7 @@ import { CommonModule } from "@angular/common";
 import { Component, OnInit } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { ApiClientService } from "./api-client.service";
-import type { DashboardData, ModelProfile, Run, RunAttempt } from "./api-types";
+import type { DashboardData, ModelProfile, ReportExportResponse, ReportFormat, Run, RunAttempt } from "./api-types";
 import { loadApiBase, saveApiBase } from "./api-base";
 import {
   activeGates,
@@ -15,6 +15,7 @@ import {
   emptyDashboardData,
   emptyHistoryFilters,
   emptyRosterFilters,
+  formatByteLength,
   filteredModels,
   filteredRecentRuns,
   filteredRuns,
@@ -24,6 +25,8 @@ import {
   latestRunSummary,
   launcherDisabledReason,
   launcherValidationMessage,
+  reportFormatLabel,
+  reportFormatOptions,
   selectedRun,
   statusClass,
   syncLauncherSelection,
@@ -47,6 +50,7 @@ export class AppComponent implements OnInit {
   public dashboardError = "";
   public executionError = "";
   public detailError = "";
+  public reportError = "";
   public data: DashboardData = emptyDashboardData();
   public launcher: RunLauncherState = {
     modelId: "",
@@ -57,6 +61,9 @@ export class AppComponent implements OnInit {
   };
   public executing = false;
   public attemptsLoading = false;
+  public reportLoading = false;
+  public reportFormat: ReportFormat = "markdown";
+  public currentReport?: ReportExportResponse;
   public selectedRunId = "";
   public selectedAttempts: RunAttempt[] = [];
   public rosterFilters: RosterFilters = emptyRosterFilters();
@@ -72,6 +79,9 @@ export class AppComponent implements OnInit {
   public readonly launcherValidationMessage = launcherValidationMessage;
   public readonly launcherDisabledReason = launcherDisabledReason;
   public readonly verifierSummary = verifierSummary;
+  public readonly reportFormatOptions = reportFormatOptions;
+  public readonly reportFormatLabel = reportFormatLabel;
+  public readonly formatByteLength = formatByteLength;
 
   public constructor(private readonly apiClient: ApiClientService) {}
 
@@ -155,6 +165,7 @@ export class AppComponent implements OnInit {
       this.resetFilters();
       this.executionError = "";
       this.detailError = "";
+      this.clearReport();
     } catch (error) {
       this.authError = messageFromError(error);
     } finally {
@@ -200,6 +211,18 @@ export class AppComponent implements OnInit {
       this.detailError = messageFromError(error);
     } finally {
       this.attemptsLoading = false;
+    }
+  }
+
+  public async generateReport(): Promise<void> {
+    this.reportError = "";
+    this.reportLoading = true;
+    try {
+      this.currentReport = await this.apiClient.report(this.reportFormat);
+    } catch (error) {
+      this.reportError = messageFromError(error);
+    } finally {
+      this.reportLoading = false;
     }
   }
 
@@ -254,6 +277,12 @@ export class AppComponent implements OnInit {
       ...this.data,
       runs: [run, ...this.data.runs.filter((existingRun) => existingRun.id !== run.id)]
     };
+  }
+
+  private clearReport(): void {
+    this.reportError = "";
+    this.reportLoading = false;
+    this.currentReport = undefined;
   }
 }
 

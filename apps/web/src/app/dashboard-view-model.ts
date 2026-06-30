@@ -1,4 +1,4 @@
-import type { DashboardData, ExecuteRunRequest, Gate, ModelProfile, Run, RunAttempt } from "./api-types";
+import type { DashboardData, ExecuteRunRequest, Gate, ModelProfile, ReportFormat, Run, RunAttempt } from "./api-types";
 
 export interface DashboardCounts {
   models: number;
@@ -60,6 +60,11 @@ export interface LatestRunSummary {
 
 export const noFilterValue = "";
 export const noLatestRunValue = "__none__";
+export const reportFormatOptions: FilterOption[] = [
+  { value: "markdown", label: "Markdown" },
+  { value: "csv", label: "CSV" },
+  { value: "json", label: "JSON" }
+];
 
 export const emptyRosterFilters = (): RosterFilters => ({
   provider: noFilterValue,
@@ -182,6 +187,19 @@ export const formatDuration = (durationMs: number | undefined): string => {
     return `${durationMs} ms`;
   }
   return `${(durationMs / 1000).toFixed(1)} s`;
+};
+
+export const reportFormatLabel = (format: ReportFormat): string =>
+  reportFormatOptions.find((option) => option.value === format)?.label ?? format;
+
+export const formatByteLength = (byteLength: number | undefined): string => {
+  if (byteLength === undefined) {
+    return "-";
+  }
+  if (byteLength < 1024) {
+    return `${byteLength} B`;
+  }
+  return `${(byteLength / 1024).toFixed(1)} KB`;
 };
 
 export const syncLauncherSelection = (data: DashboardData, state: RunLauncherState): RunLauncherState => {
