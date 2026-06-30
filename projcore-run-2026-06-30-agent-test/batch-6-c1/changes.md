@@ -27,7 +27,7 @@ B6 added pure report exporters and local smoke coverage, but no authenticated AP
 
 ## Commits
 
-- Pending at artifact creation time; final commit will include B6-c1 implementation and artifacts.
+- `0f17f7b` [batch-6-c1] Add reports API and dashboard panel | scenarios: TS-B6C1-001, TS-B6C1-002, TS-B6C1-003
 
 ## Verification
 
