@@ -147,10 +147,60 @@
     <section class="data-section">
       <div class="section-heading">
         <h2>Models</h2>
-        <span>{{ data.models.length }} configured</span>
+        <span>{{ visibleModels.length }} of {{ data.models.length }} configured</span>
+      </div>
+      <div class="filter-grid roster-filter-grid" aria-label="Model roster filters">
+        <label>
+          <span>Provider</span>
+          <select name="rosterProvider" [(ngModel)]="rosterFilters.provider">
+            <option value="">All providers</option>
+            <option *ngFor="let option of rosterFilterOptions.providers" [value]="option.value">{{ option.label }}</option>
+          </select>
+        </label>
+        <label>
+          <span>Runner</span>
+          <select name="rosterRunner" [(ngModel)]="rosterFilters.runnerId">
+            <option value="">All runners</option>
+            <option *ngFor="let option of rosterFilterOptions.runners" [value]="option.value">{{ option.label }}</option>
+          </select>
+        </label>
+        <label>
+          <span>Cost</span>
+          <select name="rosterCost" [(ngModel)]="rosterFilters.costTier">
+            <option value="">All costs</option>
+            <option *ngFor="let option of rosterFilterOptions.costTiers" [value]="option.value">{{ option.label }}</option>
+          </select>
+        </label>
+        <label>
+          <span>RAM</span>
+          <select name="rosterRam" [(ngModel)]="rosterFilters.ramBucket">
+            <option value="">All RAM</option>
+            <option *ngFor="let option of rosterFilterOptions.ramBuckets" [value]="option.value">{{ option.label }}</option>
+          </select>
+        </label>
+        <label>
+          <span>Capability</span>
+          <select name="rosterCapability" [(ngModel)]="rosterFilters.capability">
+            <option value="">All capabilities</option>
+            <option *ngFor="let option of rosterFilterOptions.capabilities" [value]="option.value">{{ option.label }}</option>
+          </select>
+        </label>
+        <label>
+          <span>Latest status</span>
+          <select name="rosterLatestStatus" [(ngModel)]="rosterFilters.latestStatus">
+            <option value="">All latest statuses</option>
+            <option *ngFor="let option of rosterFilterOptions.latestStatuses" [value]="option.value">{{ option.label }}</option>
+          </select>
+        </label>
+        <button type="button" class="secondary-button filter-reset" (click)="resetFilters()" [disabled]="!hasRosterFilters && !hasHistoryFilters">
+          Clear filters
+        </button>
       </div>
       <p *ngIf="!dashboardLoading && data.models.length === 0" class="muted-state">No models configured.</p>
-      <div *ngIf="data.models.length > 0" class="table-wrap">
+      <p *ngIf="!dashboardLoading && data.models.length > 0 && visibleModels.length === 0" class="muted-state">
+        No models match the selected filters.
+      </p>
+      <div *ngIf="visibleModels.length > 0" class="table-wrap models-table">
         <table>
           <thead>
             <tr>
@@ -160,11 +210,15 @@
               <th>Context</th>
               <th>Cost</th>
               <th>Capabilities</th>
+              <th>Latest result</th>
+              <th>Latest gate</th>
+              <th>Latest duration</th>
+              <th>Latest created</th>
               <th>Status</th>
             </tr>
           </thead>
           <tbody>
-            <tr *ngFor="let model of data.models">
+            <tr *ngFor="let model of visibleModels">
               <td>
                 <strong>{{ model.displayName }}</strong>
                 <small>{{ model.modelAlias }}</small>
@@ -174,6 +228,20 @@
               <td>{{ model.contextWindow || "-" }}</td>
               <td>{{ model.costTier }}</td>
               <td>{{ model.capabilities.length ? model.capabilities.join(", ") : "-" }}</td>
+              <td>
+                <ng-container *ngIf="modelLatestSummary(model) as latest; else noLatestStatus">
+                  <span class="status-pill" [class]="statusClass(latest.status)">{{ latest.status }}</span>
+                </ng-container>
+                <ng-template #noLatestStatus>-</ng-template>
+              </td>
+              <td>{{ modelLatestSummary(model)?.gateId || "-" }}</td>
+              <td>{{ formatDuration(modelLatestSummary(model)?.durationMs) }}</td>
+              <td>
+                <ng-container *ngIf="modelLatestSummary(model)?.createdAt as latestCreated; else noLatestCreated">
+                  {{ latestCreated | date: "short" }}
+                </ng-container>
+                <ng-template #noLatestCreated>-</ng-template>
+              </td>
               <td><span class="status-pill" [class]="statusClass(model.active ? 'active' : 'inactive')">{{ model.active ? "active" : "inactive" }}</span></td>
             </tr>
           </tbody>
@@ -248,10 +316,36 @@
     <section class="data-section">
       <div class="section-heading">
         <h2>Recent runs</h2>
-        <span>{{ recentRuns(data.runs).length }} shown</span>
+        <span>{{ visibleRuns.length }} shown · {{ filteredRunCount }} matched</span>
+      </div>
+      <div class="filter-grid history-filter-grid" aria-label="Run history filters">
+        <label>
+          <span>Model</span>
+          <select name="historyModel" [(ngModel)]="historyFilters.modelId">
+            <option value="">All models</option>
+            <option *ngFor="let option of historyFilterOptions.models" [value]="option.value">{{ option.label }}</option>
+          </select>
+        </label>
+        <label>
+          <span>Gate</span>
+          <select name="historyGate" [(ngModel)]="historyFilters.gateId">
+            <option value="">All gates</option>
+            <option *ngFor="let option of historyFilterOptions.gates" [value]="option.value">{{ option.label }}</option>
+          </select>
+        </label>
+        <label>
+          <span>Status</span>
+          <select name="historyStatus" [(ngModel)]="historyFilters.status">
+            <option value="">All statuses</option>
+            <option *ngFor="let option of historyFilterOptions.statuses" [value]="option.value">{{ option.label }}</option>
+          </select>
+        </label>
       </div>
       <p *ngIf="!dashboardLoading && data.runs.length === 0" class="muted-state">No runs recorded.</p>
-      <div *ngIf="data.runs.length > 0" class="table-wrap">
+      <p *ngIf="!dashboardLoading && data.runs.length > 0 && visibleRuns.length === 0" class="muted-state">
+        No runs match the selected filters.
+      </p>
+      <div *ngIf="visibleRuns.length > 0" class="table-wrap">
         <table>
           <thead>
             <tr>
@@ -265,7 +359,7 @@
           </thead>
           <tbody>
             <tr
-              *ngFor="let run of recentRuns(data.runs)"
+              *ngFor="let run of visibleRuns"
               class="selectable-row"
               [class.selected-row]="run.id === selectedRunId"
               tabindex="0"

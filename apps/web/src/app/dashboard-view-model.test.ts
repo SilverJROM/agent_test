@@ -1,13 +1,20 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import type { RunAttempt } from "./api-types";
+import type { DashboardData, RunAttempt } from "./api-types";
 import {
   activeGates,
   activeModels,
   buildExecuteRunRequest,
   countDashboardData,
+  dashboardFilterOptions,
   emptyDashboardData,
+  emptyHistoryFilters,
+  emptyRosterFilters,
+  filteredModels,
+  filteredRecentRuns,
+  filteredRuns,
   formatDuration,
+  latestRunSummary,
   launcherDisabledReason,
   launcherValidationMessage,
   recentRuns,
@@ -182,4 +189,166 @@ test("summarizes verifier results from persisted attempt rows", () => {
 
   assert.equal(verifierSummary(attempt), "failed: protected-path-edited");
   assert.equal(verifierSummary({ ...attempt, verifierResult: "plain verifier output" }), "plain verifier output");
+});
+
+test("derives dashboard filter options from loaded models and runs", () => {
+  const data = filterFixture();
+
+  assert.deepEqual(dashboardFilterOptions(data).roster.providers, [
+    { value: "local", label: "local" },
+    { value: "openrouter", label: "openrouter" }
+  ]);
+  assert.deepEqual(dashboardFilterOptions(data).roster.ramBuckets, [
+    { value: "0-8", label: "0-8 GB" },
+    { value: "17-32", label: "17-32 GB" },
+    { value: "65-plus", label: "65+ GB" }
+  ]);
+  assert.deepEqual(dashboardFilterOptions(data).roster.capabilities, [
+    { value: "cards", label: "cards" },
+    { value: "coding", label: "coding" },
+    { value: "local", label: "local" }
+  ]);
+  assert.deepEqual(dashboardFilterOptions(data).history.statuses, [
+    { value: "failed", label: "failed" },
+    { value: "passed", label: "passed" },
+    { value: "running", label: "running" }
+  ]);
+});
+
+test("filters model roster by metadata and latest result status", () => {
+  const data = filterFixture();
+
+  assert.deepEqual(
+    filteredModels(data, { ...emptyRosterFilters(), provider: "local", capability: "cards" }).map((model) => model.id),
+    ["model-a"]
+  );
+  assert.deepEqual(
+    filteredModels(data, { ...emptyRosterFilters(), ramBucket: "65-plus" }).map((model) => model.id),
+    ["model-c"]
+  );
+  assert.deepEqual(
+    filteredModels(data, { ...emptyRosterFilters(), latestStatus: "failed" }).map((model) => model.id),
+    ["model-a"]
+  );
+  assert.deepEqual(
+    filteredModels(data, { ...emptyRosterFilters(), latestStatus: "passed" }, "gate-a").map((model) => model.id),
+    ["model-a", "model-c"]
+  );
+});
+
+test("filters run history before applying recent-run ordering and cap", () => {
+  const data = filterFixture();
+  const filters = { ...emptyHistoryFilters(), modelId: "model-a", status: "passed" };
+
+  assert.deepEqual(filteredRuns(data.runs, filters).map((run) => run.id), ["run-a-old"]);
+  assert.deepEqual(filteredRecentRuns(data.runs, { ...emptyHistoryFilters(), gateId: "gate-a" }).map((run) => run.id), [
+    "run-c",
+    "run-a-old"
+  ]);
+});
+
+test("summarizes the latest run by model and optional gate", () => {
+  const data = filterFixture();
+
+  assert.deepEqual(latestRunSummary(data.runs, "model-a"), {
+    status: "failed",
+    gateId: "gate-b",
+    durationMs: 1600,
+    createdAt: "2026-06-30T12:00:00.000Z"
+  });
+  assert.deepEqual(latestRunSummary(data.runs, "model-a", "gate-a"), {
+    status: "passed",
+    gateId: "gate-a",
+    durationMs: 850,
+    createdAt: "2026-06-30T09:00:00.000Z"
+  });
+  assert.equal(latestRunSummary(data.runs, "missing-model"), undefined);
+});
+
+const filterFixture = (): DashboardData => ({
+  models: [
+    {
+      id: "model-a",
+      displayName: "Model A",
+      provider: "local",
+      modelAlias: "local-a",
+      runnerId: "runner-a",
+      costTier: "low",
+      ramGb: 8,
+      tags: [],
+      capabilities: ["cards", "coding"],
+      active: true
+    },
+    {
+      id: "model-b",
+      displayName: "Model B",
+      provider: "openrouter",
+      modelAlias: "remote-b",
+      runnerId: "runner-b",
+      costTier: "medium",
+      ramGb: 24,
+      tags: [],
+      capabilities: ["coding"],
+      active: true
+    },
+    {
+      id: "model-c",
+      displayName: "Model C",
+      provider: "local",
+      modelAlias: "local-c",
+      runnerId: "runner-a",
+      costTier: "high",
+      ramGb: 96,
+      tags: [],
+      capabilities: ["local"],
+      active: false
+    }
+  ],
+  runners: [],
+  gates: [],
+  runs: [
+    {
+      id: "run-a-old",
+      modelId: "model-a",
+      runnerId: "runner-a",
+      gateId: "gate-a",
+      status: "passed",
+      settings: {},
+      durationMs: 850,
+      createdAt: "2026-06-30T09:00:00.000Z",
+      updatedAt: "2026-06-30T09:00:00.000Z"
+    },
+    {
+      id: "run-a-new",
+      modelId: "model-a",
+      runnerId: "runner-a",
+      gateId: "gate-b",
+      status: "failed",
+      settings: {},
+      durationMs: 1600,
+      createdAt: "2026-06-30T12:00:00.000Z",
+      updatedAt: "2026-06-30T12:00:00.000Z"
+    },
+    {
+      id: "run-b",
+      modelId: "model-b",
+      runnerId: "runner-b",
+      gateId: "gate-b",
+      status: "running",
+      settings: {},
+      createdAt: "2026-06-30T11:00:00.000Z",
+      updatedAt: "2026-06-30T11:00:00.000Z"
+    },
+    {
+      id: "run-c",
+      modelId: "model-c",
+      runnerId: "runner-a",
+      gateId: "gate-a",
+      status: "passed",
+      settings: {},
+      durationMs: 2500,
+      createdAt: "2026-06-30T10:00:00.000Z",
+      updatedAt: "2026-06-30T10:00:00.000Z"
+    }
+  ]
 });

@@ -2,7 +2,7 @@ import { CommonModule } from "@angular/common";
 import { Component, OnInit } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { ApiClientService } from "./api-client.service";
-import type { DashboardData, Run, RunAttempt } from "./api-types";
+import type { DashboardData, ModelProfile, Run, RunAttempt } from "./api-types";
 import { loadApiBase, saveApiBase } from "./api-base";
 import {
   activeGates,
@@ -11,17 +11,25 @@ import {
   conciseText,
   countDashboardData,
   countFiles,
+  dashboardFilterOptions,
   emptyDashboardData,
+  emptyHistoryFilters,
+  emptyRosterFilters,
+  filteredModels,
+  filteredRecentRuns,
+  filteredRuns,
   formatDuration,
+  hasActiveHistoryFilters,
+  hasActiveRosterFilters,
+  latestRunSummary,
   launcherDisabledReason,
   launcherValidationMessage,
-  recentRuns,
   selectedRun,
   statusClass,
   syncLauncherSelection,
   verifierSummary
 } from "./dashboard-view-model";
-import type { RunLauncherState } from "./dashboard-view-model";
+import type { HistoryFilters, LatestRunSummary, RosterFilters, RunLauncherState } from "./dashboard-view-model";
 
 @Component({
   selector: "app-root",
@@ -51,13 +59,14 @@ export class AppComponent implements OnInit {
   public attemptsLoading = false;
   public selectedRunId = "";
   public selectedAttempts: RunAttempt[] = [];
+  public rosterFilters: RosterFilters = emptyRosterFilters();
+  public historyFilters: HistoryFilters = emptyHistoryFilters();
 
   public readonly activeModels = activeModels;
   public readonly activeGates = activeGates;
   public readonly countDashboardData = countDashboardData;
   public readonly countFiles = countFiles;
   public readonly conciseText = conciseText;
-  public readonly recentRuns = recentRuns;
   public readonly statusClass = statusClass;
   public readonly formatDuration = formatDuration;
   public readonly launcherValidationMessage = launcherValidationMessage;
@@ -68,6 +77,34 @@ export class AppComponent implements OnInit {
 
   public get selectedRun(): Run | undefined {
     return selectedRun(this.data, this.selectedRunId);
+  }
+
+  public get rosterFilterOptions(): ReturnType<typeof dashboardFilterOptions>["roster"] {
+    return dashboardFilterOptions(this.data, this.historyFilters.gateId).roster;
+  }
+
+  public get historyFilterOptions(): ReturnType<typeof dashboardFilterOptions>["history"] {
+    return dashboardFilterOptions(this.data, this.historyFilters.gateId).history;
+  }
+
+  public get visibleModels(): ModelProfile[] {
+    return filteredModels(this.data, this.rosterFilters, this.historyFilters.gateId);
+  }
+
+  public get visibleRuns(): Run[] {
+    return filteredRecentRuns(this.data.runs, this.historyFilters);
+  }
+
+  public get filteredRunCount(): number {
+    return filteredRuns(this.data.runs, this.historyFilters).length;
+  }
+
+  public get hasRosterFilters(): boolean {
+    return hasActiveRosterFilters(this.rosterFilters);
+  }
+
+  public get hasHistoryFilters(): boolean {
+    return hasActiveHistoryFilters(this.historyFilters);
   }
 
   public get launchDisabledReason(): string {
@@ -115,6 +152,7 @@ export class AppComponent implements OnInit {
       this.data = emptyDashboardData();
       this.selectedRunId = "";
       this.selectedAttempts = [];
+      this.resetFilters();
       this.executionError = "";
       this.detailError = "";
     } catch (error) {
@@ -163,6 +201,15 @@ export class AppComponent implements OnInit {
     } finally {
       this.attemptsLoading = false;
     }
+  }
+
+  public resetFilters(): void {
+    this.rosterFilters = emptyRosterFilters();
+    this.historyFilters = emptyHistoryFilters();
+  }
+
+  public modelLatestSummary(model: ModelProfile): LatestRunSummary | undefined {
+    return latestRunSummary(this.data.runs, model.id, this.historyFilters.gateId);
   }
 
   private async checkStatus(): Promise<void> {

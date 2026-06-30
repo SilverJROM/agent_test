@@ -134,6 +134,7 @@ input[type="checkbox"] {
 .dashboard {
   display: grid;
   gap: 20px;
+  min-width: 0;
 }
 
 .summary-grid {
@@ -166,6 +167,7 @@ input[type="checkbox"] {
 
 .data-section {
   padding-top: 8px;
+  min-width: 0;
 }
 
 .launcher-section {
@@ -207,6 +209,10 @@ input[type="checkbox"] {
   gap: 18px;
 }
 
+.two-column > div {
+  min-width: 0;
+}
+
 .section-heading {
   display: flex;
   align-items: end;
@@ -224,7 +230,32 @@ input[type="checkbox"] {
   color: #697887;
 }
 
+.filter-grid {
+  display: grid;
+  gap: 10px;
+  align-items: end;
+  margin-bottom: 12px;
+}
+
+.roster-filter-grid {
+  grid-template-columns: repeat(6, minmax(120px, 1fr)) auto;
+}
+
+.history-filter-grid {
+  grid-template-columns: repeat(3, minmax(160px, 1fr));
+}
+
+.filter-grid label {
+  min-width: 0;
+}
+
+.filter-reset {
+  min-width: 112px;
+}
+
 .table-wrap {
+  max-width: 100%;
+  min-width: 0;
   overflow-x: auto;
   border: 1px solid #d4dde6;
   border-radius: 8px;
@@ -233,8 +264,12 @@ input[type="checkbox"] {
 
 table {
   width: 100%;
-  min-width: 760px;
+  min-width: 920px;
   border-collapse: collapse;
+}
+
+.models-table table {
+  min-width: 1180px;
 }
 
 .compact table {
@@ -392,6 +427,21 @@ tr:last-child td {
 
   .launcher-grid {
     grid-template-columns: 1fr;
+  }
+
+  .roster-filter-grid,
+  .history-filter-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-reset {
+    width: 100%;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
   }
 
   .detail-heading {
