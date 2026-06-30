@@ -1,0 +1,22 @@
+{
+  "schema_version": 4,
+  "dispatch_status": "ready",
+  "batch_id": "batch-3b",
+  "role": "implementer",
+  "run_dir": "/home/agjrom/websites/agent_test/projcore-run-2026-06-30-agent-test",
+  "session": "01_impl_codex55_agent_test",
+  "brief": "/home/agjrom/websites/agent_test/projcore-run-2026-06-30-agent-test/prompts/batch-3b.md",
+  "prebaked_brief": "/home/agjrom/websites/agent_test/projcore-run-2026-06-30-agent-test/dispatch/batch-3b.implementer.brief.md",
+  "callbacks_file": "/home/agjrom/websites/agent_test/projcore-run-2026-06-30-agent-test/callbacks.md",
+  "dispatched_at": "2026-06-30T01:11:45Z",
+  "estimate_min": 35,
+  "bucket": "MEDIUM",
+  "wakeup_delay_sec": 3600,
+  "wakeup_marker_path": "/home/agjrom/websites/agent_test/projcore-run-2026-06-30-agent-test/dispatch/batch-3b.wakeup-required",
+  "watcher_pid": 435950,
+  "watcher_pid_file": "/home/agjrom/websites/agent_test/projcore-run-2026-06-30-agent-test/dispatch/batch-3b.watcher-implementer.pid",
+  "watcher_log": "/home/agjrom/websites/agent_test/projcore-run-2026-06-30-agent-test/dispatch/watcher-batch-3b-implementer.log",
+  "dispatch_marker": "DISPATCH-batch-3b-implementer-435731-1782781905",
+  "wakeup_acked_at": null,
+  "wakeup_acked_by": null
+}

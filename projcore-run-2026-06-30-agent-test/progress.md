@@ -44,6 +44,11 @@ batch-1 dispatched_at: 2026-06-30T00:31:39Z estimate_min: 10 bucket: SHORT — R
 - B3a validator: Codex55 emitted `REPRO-CLEARED-ON-LOCAL`.
 - B3a evidence: gates package build/test PASS, full repo build/test PASS, doctor PASS, validator temp runtime checks PASS.
 - B3b status: processing.
+- B3b status: VERIFIED.
+- B3b implementation commits: `ce80aab` implementation, `b7296b1` evidence correction.
+- B3b validator: Opus emitted `REPRO-CLEARED-ON-LOCAL`.
+- B3b evidence: gates build/test PASS, full repo build/test PASS, doctor PASS, independent 11-check runtime probe PASS.
+- B3c status: processing.
 [overmind] 2026-06-30T00:31:43+00:00 sync FAIL (best-effort, continuing): r":"Workflow not found","code":"workflow-not-found","message":"Workflow not found.","hint":"Use the workflow_id returned by /register, the canonical run_dir, or re-register before updating tasks."}404
 [overmind] 2026-06-30T00:31:43+00:00 sync FAIL (best-effort, continuing): r":"Workflow not found","code":"workflow-not-found","message":"Workflow not found.","hint":"Use the workflow_id returned by /register, the canonical run_dir, or re-register before updating tasks."}404
 batch-2 dispatched_at: 2026-06-30T00:50:38Z estimate_min: 30 bucket: MEDIUM — Validate backend API auth SQLite metadata slice
@@ -66,3 +71,10 @@ batch-3a dispatched_at: 2026-06-30T01:07:34Z estimate_min: 15 bucket: SHORT — 
 [overmind] 2026-06-30T01:07:37+00:00 sync FAIL (best-effort, continuing): r":"Workflow not found","code":"workflow-not-found","message":"Workflow not found.","hint":"Use the workflow_id returned by /register, the canonical run_dir, or re-register before updating tasks."}404
 [overmind] 2026-06-30T01:07:38+00:00 sync FAIL (best-effort, continuing): r":"Workflow not found","code":"workflow-not-found","message":"Workflow not found.","hint":"Use the workflow_id returned by /register, the canonical run_dir, or re-register before updating tasks."}404
 [overmind] 2026-06-30T01:07:38+00:00 sync FAIL (best-effort, continuing): r":"Workflow not found","code":"workflow-not-found","message":"Workflow not found.","hint":"Use the workflow_id returned by /register, the canonical run_dir, or re-register before updating tasks."}404
+batch-3b dispatched_at: 2026-06-30T01:21:56Z estimate_min: 25 bucket: MEDIUM — Validate isolated gate workspace and verifier safety
+[overmind] 2026-06-30T01:11:48+00:00 sync FAIL (best-effort, continuing): r":"Workflow not found","code":"workflow-not-found","message":"Workflow not found.","hint":"Use the workflow_id returned by /register, the canonical run_dir, or re-register before updating tasks."}404
+[overmind] 2026-06-30T01:11:48+00:00 sync FAIL (best-effort, continuing): r":"Workflow not found","code":"workflow-not-found","message":"Workflow not found.","hint":"Use the workflow_id returned by /register, the canonical run_dir, or re-register before updating tasks."}404
+[overmind] 2026-06-30T01:11:48+00:00 sync FAIL (best-effort, continuing): r":"Workflow not found","code":"workflow-not-found","message":"Workflow not found.","hint":"Use the workflow_id returned by /register, the canonical run_dir, or re-register before updating tasks."}404
+[overmind] 2026-06-30T01:21:59+00:00 sync FAIL (best-effort, continuing): r":"Workflow not found","code":"workflow-not-found","message":"Workflow not found.","hint":"Use the workflow_id returned by /register, the canonical run_dir, or re-register before updating tasks."}404
+[overmind] 2026-06-30T01:21:59+00:00 sync FAIL (best-effort, continuing): r":"Workflow not found","code":"workflow-not-found","message":"Workflow not found.","hint":"Use the workflow_id returned by /register, the canonical run_dir, or re-register before updating tasks."}404
+[overmind] 2026-06-30T01:21:59+00:00 sync FAIL (best-effort, continuing): r":"Workflow not found","code":"workflow-not-found","message":"Workflow not found.","hint":"Use the workflow_id returned by /register, the canonical run_dir, or re-register before updating tasks."}404

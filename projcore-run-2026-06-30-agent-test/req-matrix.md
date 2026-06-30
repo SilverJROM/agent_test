@@ -5,12 +5,12 @@
 | R1 | Local-first agent test app | B1, B6 | partial | B1 scaffold verified: `corepack pnpm run build`, `corepack pnpm run test`, `bash scripts/doctor.sh` PASS |
 | R2 | Configurable runner system | B4 | pending | |
 | R3 | Configurable model/agent roster | B2, B5 | partial | B2 verified: runner/model/gate metadata persists in SQLite behind protected API, including tags/filtering/upsert and fresh-connection persistence; UI roster filters remain B5 |
-| R4 | Plug-and-play gates | B3a, B3b, B3c | partial | B3a verified: manifest schema/loader discovers folders, validates required manifest fields, rejects malformed/missing/duplicate manifests, and loads built-in Gate 0/1 fixtures; execution remains B3b and Cards pack remains B3c |
+| R4 | Plug-and-play gates | B3a, B3b, B3c | partial | B3a verified manifest schema/loader and cheap fixtures; B3b verified isolated workspace/verifier execution, no-shell process calls, deterministic snapshots, cleanup, and allowed/protected/outside path enforcement; Cards pack remains B3c |
 | R5 | Cards Gate 5/6 cleanroom pack | B3c | pending | |
 | R6 | Deterministic low-token initial gates | B3a | verified | B3a verified: cheap Gate 0/1 fixtures exist with deterministic prompts, low max attempts, and stop-on-failure defaults |
-| R7 | Run execution and verification | B3b, B4 | pending | |
+| R7 | Run execution and verification | B3b, B4 | partial | B3b verified package-level attempt primitives: duration/command/exit/log/verifier result, changed files, protected/outside edit failure, and cleanup; B4 will connect runner adapters and persisted attempt tracking |
 | R8 | Persistent results memory | B2, B6 | partial | B2 verified: run and run-attempt history persists with status, duration, cost, token, error, artifact, changed-file, and exit fields; exports remain B6 |
 | R9 | Web UI | B5 | pending | |
 | R10 | Installability and friend-friendly use | B1, B6 | partial | B1 install/start/doctor scaffold verified; final docs/e2e remain B6 |
 | R11 | Simple local auth | B2 | verified | B2 verified: data routes fail closed without auth; login/logout/status work; HMAC tamper and bogus cookies rejected; no password/secret response leakage |
-| R12 | Future Cloudflare portability | B1, B2, B4 | partial | B1 documented local-first with future CF boundaries; B2 verified repository boundary with `better-sqlite3` confined to `packages/db` and no API/core shell-out; runner adapter boundary remains B4 |
+| R12 | Future Cloudflare portability | B1, B2, B3b, B4 | partial | B1 documented local-first with future CF boundaries; B2 verified repository boundary; B3b verified runner-agnostic gate execution primitives with no API/UI/DB coupling; runner adapter boundary remains B4 |

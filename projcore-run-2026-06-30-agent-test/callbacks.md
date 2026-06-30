@@ -51,3 +51,14 @@
 [projcore callback] validator batch-3a STATUS: WORKING — Starting independent B3a validation
 [projcore callback] validator batch-3a STATUS: REPRO-CLEARED-ON-LOCAL — B3a validation passed for R4/R6
 [projcore ACK] validator batch-3a RECEIVED REPRO-CLEARED-ON-LOCAL 2026-06-30T01:09:59Z
+[projcore DISPATCH] implementer batch-3b DISPATCH-batch-3b-implementer-435731-1782781905
+[projcore callback] implementer batch-3b STATUS: WORKING — Reading batch brief and referenced project rules
+[projcore callback] implementer batch-3b STATUS: PROPOSED — Planned isolated workspace and verifier execution slice
+[projcore APPROVED-PLAN] implementer batch-3b 2026-06-30T01:13:01Z — Plan approved at high complexity; implement only package-level workspace copy, snapshot/change classification, no-shell verifier execution, cleanup, tests, and B3b artifacts.
+[projcore callback] implementer batch-3b STATUS: WORKING — Implementing approved gates workspace verifier slice
+[projcore callback] implementer batch-3b STATUS: DONE — Implemented gates workspace verifier slice with tests and artifacts
+[projcore ACK] implementer batch-3b RECEIVED DONE 2026-06-30T01:20:18Z
+[projcore DISPATCH] validator batch-3b DISPATCH-batch-3b-validator-462253-1782782516
+[projcore callback] validator batch-3b STATUS: WORKING — Starting independent B3b validation
+[projcore callback] validator batch-3b STATUS: REPRO-CLEARED-ON-LOCAL — B3b PASS R4/R7/R12 from HEAD b7296b1: gates+repo build/test/doctor green; isolation+shell:false+path-safety confirmed by inspection and 11-check probe; scope clean; autonomous decisions none
+[projcore ACK] validator batch-3b RECEIVED REPRO-CLEARED-ON-LOCAL 2026-06-30T01:24:59Z
