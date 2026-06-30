@@ -27,7 +27,7 @@ The gates package had manifest loading but no runner-agnostic execution mechanis
 
 ## Commits
 
-- `b7206e6` [batch-3b] Add gates workspace verifier execution | scenarios: TS-3B-001..TS-3B-009
+- `ce80aab` [batch-3b] Add gates workspace verifier execution | scenarios: TS-3B-001..TS-3B-009
 
 ## Standing Rules (if discovered)
 
